@@ -16,10 +16,11 @@ import {
 import { UnbloxToybox } from './unblox-toybox';
 
 export const metadata: Metadata = {
-  title: 'Unblox 3D: Tied Blocks Puzzle Game',
+  title: 'Unblox - Tap Block Away 3D',
   description:
-    'Rotate 360°, untangle golden-strapped tied cubes, and clear 20+ handcrafted 3D landmarks with zero timers. Download Unblox 3D on iOS and Android.',
+    'Rotate 360°, untangle golden-strapped tied cubes, and clear 20+ handcrafted 3D landmarks with zero timers. Download Unblox - Tap Block Away 3D on iOS and Android.',
   keywords: [
+    'Unblox - Tap Block Away 3D',
     'Unblox 3D',
     'Tap Block Away 3D',
     'Tied Blocks Puzzle',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://dducnv.dev/unblox-3d',
-    title: 'Unblox 3D: Tied Blocks Puzzle Game',
+    title: 'Unblox - Tap Block Away 3D',
     description:
       'Rotate 360°, untangle golden-strapped tied cubes, and clear 20+ handcrafted 3D landmarks with zero timers.',
     images: [
@@ -41,13 +42,13 @@ export const metadata: Metadata = {
         url: '/unblox-3d.png',
         width: 512,
         height: 512,
-        alt: 'Unblox 3D: Tied Blocks Puzzle Game Icon',
+        alt: 'Unblox - Tap Block Away 3D App Icon',
       },
     ],
   },
   twitter: {
     card: 'summary',
-    title: 'Unblox 3D: Tied Blocks Puzzle Game',
+    title: 'Unblox - Tap Block Away 3D',
     description:
       'Tap blocks away in 360° space, untangle golden tied cubes, and relax with zero timers.',
     images: ['/unblox-3d.png'],
@@ -57,8 +58,8 @@ export const metadata: Metadata = {
 const unbloxJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'VideoGame',
-  name: 'Unblox 3D: Tied Blocks Puzzle',
-  alternateName: 'Tap Block Away 3D - Unblox',
+  name: 'Unblox - Tap Block Away 3D',
+  alternateName: ['Unblox 3D', 'Tap Block Away 3D - Unblox'],
   description:
     'Rotate 360°, untangle golden-strapped tied cubes, and clear 20+ handcrafted 3D landmarks with zero countdown timers.',
   url: 'https://dducnv.dev/unblox-3d',
@@ -194,11 +195,14 @@ export default function Unblox3DLandingPage() {
           </div>
 
           <h1
-            className="text-4xl sm:text-5xl font-black tracking-[0.08em] text-[#18181B] mb-2"
+            className="text-4xl sm:text-5xl font-black tracking-[0.08em] text-[#18181B] mb-1.5"
             style={{ textShadow: '0 2px 0 rgba(255, 255, 255, 0.85)' }}
           >
             UNBLOX 3D
           </h1>
+          <p className="text-xs sm:text-sm font-black uppercase tracking-[0.14em] text-[#18181B]/70 mb-2">
+            Tap Block Away 3D
+          </p>
           <p className="text-sm sm:text-base font-bold text-[#18181B]/80 max-w-md leading-relaxed">
             Tap blocks away in 360° space, untangle golden tied cubes, and relax with zero timers.
           </p>
@@ -237,7 +241,7 @@ export default function Unblox3DLandingPage() {
 
       {/* Footer */}
       <footer className="relative z-10 w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between py-6 mt-10 border-t-2 border-[#18181B]/15 text-xs font-bold text-[#18181B]/75 gap-3">
-        <p>© {new Date().getFullYear()} Unblox 3D • Duc&apos;s Innovation Lab</p>
+        <p>© {new Date().getFullYear()} Unblox - Tap Block Away 3D • Duc&apos;s Innovation Lab</p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link href="/" className="hover:text-[#18181B] underline-offset-4 hover:underline">
             Home

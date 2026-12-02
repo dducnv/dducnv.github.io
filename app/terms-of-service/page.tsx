@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const coveredApps = [
   { name: 'Decopix', detail: 'Photo Frame & Collage', href: '/decopix/terms-of-service', linkLabel: 'App-specific terms' },
   { name: 'Modipix', detail: '3D LUT Photo Editor', href: '/modipix/terms-of-service', linkLabel: 'App-specific terms' },
-  { name: 'Unblox 3D', detail: '3D Blocks Puzzle Game', href: '/unblox-3d/term', linkLabel: 'App-specific terms' },
+  { name: 'Unblox - Tap Block Away 3D', detail: '3D Blocks Puzzle Game', href: '/unblox-3d/term', linkLabel: 'App-specific terms' },
   { name: 'Tessera Arcade', detail: 'Brick & Block Puzzle Game', href: '/tessera-game/privacy-policy', linkLabel: 'Privacy Policy' },
   { name: 'CyberSafe', detail: 'Offline Password Manager', href: '/cybersafe', linkLabel: 'Product page' },
   { name: 'Grutab', detail: 'Browser Productivity Extension', href: '/grutab/privacy-policy', linkLabel: 'Privacy Policy' },

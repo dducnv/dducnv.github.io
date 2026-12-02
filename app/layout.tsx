@@ -17,13 +17,14 @@ export const metadata: Metadata = {
     template: "%s | Nguyễn Văn Đức",
   },
   description:
-    "Indie mobile & web developer specializing in Flutter, Dart, Next.js, and Flame Engine. Creator of Unblox 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
+    "Indie mobile & web developer specializing in Flutter, Dart, Next.js, and Flame Engine. Creator of Unblox - Tap Block Away 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
   keywords: [
     "Nguyễn Văn Đức",
     "dducnv",
     "Duc's Innovation Lab",
     "Flutter developer",
     "Indie game developer",
+    "Unblox - Tap Block Away 3D",
     "Unblox 3D",
     "Decopix",
     "Tessera Arcade",
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     siteName: "Nguyễn Văn Đức — Duc's Innovation Lab",
     title: "Nguyễn Văn Đức - Indie Developer & Software Engineer",
     description:
-      "Indie mobile & web developer building minimal, high-performance apps and games: Unblox 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
+      "Indie mobile & web developer building minimal, high-performance apps and games: Unblox - Tap Block Away 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
     images: [
       {
         url: "/avatar.jpg",
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nguyễn Văn Đức - Indie Developer & Software Engineer",
     description:
-      "Creator of Unblox 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
+      "Creator of Unblox - Tap Block Away 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
     images: ["/avatar.jpg"],
   },
   icons: {

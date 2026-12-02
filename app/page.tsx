@@ -219,10 +219,10 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Project 07: Unblox 3D */}
+            {/* Project 07: Unblox - Tap Block Away 3D */}
             <div className="group flex flex-col">
               <span className="text-sm font-light text-zinc-400 mb-6 block">07</span>
-              <h3 className="text-3xl md:text-4xl font-light tracking-tight text-zinc-900 mb-4 group-hover:text-zinc-500 transition-colors">Unblox 3D</h3>
+              <h3 className="text-3xl md:text-4xl font-light tracking-tight text-zinc-900 mb-4 group-hover:text-zinc-500 transition-colors">Unblox - Tap Block Away 3D</h3>
               <p className="text-base text-zinc-600 leading-relaxed mb-8 max-w-md">
                 Game giải đố khối 3D xoay 360 độ với cơ chế Tap-away chiến thuật.
                 Giải phóng các khối liên kết qua hơn 20 công trình 3D độc đáo, chơi thư giãn không giới hạn thời gian.
