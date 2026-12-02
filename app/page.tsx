@@ -22,7 +22,7 @@ const homeJsonLd = {
         'https://github.com/dducnv',
         'https://linkedin.com/in/ducnv0712',
         'https://apps.apple.com/us/developer/duc-nguyen/id1870248816',
-        'https://play.google.com/store/apps/dev?id=5117725144849190078',
+        'https://play.google.com/store/apps/dev?id=6805050269655315622',
       ],
     },
     {

@@ -9,7 +9,7 @@ const socialLinks = [
         icon: <FaGithub className="w-7 h-7" />,
     },
     {
-        href: 'https://play.google.com/store/apps/dev?id=5117725144849190078',
+        href: 'https://play.google.com/store/apps/dev?id=6805050269655315622',
         label: 'Google Play',
         icon: <FaGooglePlay className="w-7 h-7" />,
     },

@@ -112,7 +112,7 @@ export function EditorialHome() {
                     />
                   </a>
                   <a
-                    href="https://play.google.com/store/apps/dev?id=5117725144849190078"
+                    href="https://play.google.com/store/apps/dev?id=6805050269655315622"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-1 hover:text-[#ededed] transition-colors"
