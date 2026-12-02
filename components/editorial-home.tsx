@@ -16,12 +16,40 @@ export function EditorialHome() {
     document.title = messages.metadata.title;
   }, [messages.metadata.title]);
 
-  const [connectBefore, connectRest = ''] = messages.connect.line.split('<github>');
-  const [githubLabel, connectMid = ''] = connectRest.split('</github>');
-  const [betweenLinks, afterEmailPart = ''] = connectMid.split('<email>');
-  const [emailLabel, connectAfter = ''] = afterEmailPart.split('</email>');
-
   const [bioBeforeFlag, bioAfterFlag = ''] = messages.bio.text.split('<flag></flag>');
+
+  function renderConnectLine(line: string) {
+    const parts = line.split(/(<github>.*?<\/github>|<email>.*?<\/email>)/g);
+    return parts.map((part, idx) => {
+      if (part.startsWith('<github>') && part.endsWith('</github>')) {
+        const label = part.slice('<github>'.length, -'</github>'.length);
+        return (
+          <a
+            key={idx}
+            href="https://github.com/dducnv"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#ededed] underline underline-offset-4 decoration-[#4a4a4a] hover:decoration-[#ededed] transition-colors"
+          >
+            {label}
+          </a>
+        );
+      }
+      if (part.startsWith('<email>') && part.endsWith('</email>')) {
+        const label = part.slice('<email>'.length, -'</email>'.length);
+        return (
+          <a
+            key={idx}
+            href="mailto:contact.ducnv@gmail.com"
+            className="text-[#ededed] underline underline-offset-4 decoration-[#4a4a4a] hover:decoration-[#ededed] transition-colors"
+          >
+            {label}
+          </a>
+        );
+      }
+      return <React.Fragment key={idx}>{part}</React.Fragment>;
+    });
+  }
 
   return (
     <div className="min-h-screen bg-[#161616] text-[#ededed] selection:bg-[#ededed] selection:text-[#161616]">
@@ -136,23 +164,7 @@ export function EditorialHome() {
                 {messages.connect.heading}
               </h2>
               <p className="text-[14px] leading-[1.7] text-[#b5b5b5]">
-                {connectBefore}
-                <a
-                  href="https://github.com/dducnv"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#ededed] underline underline-offset-4 decoration-[#4a4a4a] hover:decoration-[#ededed] transition-colors"
-                >
-                  {githubLabel}
-                </a>
-                {betweenLinks}
-                <a
-                  href="mailto:contact.ducnv@gmail.com"
-                  className="text-[#ededed] underline underline-offset-4 decoration-[#4a4a4a] hover:decoration-[#ededed] transition-colors"
-                >
-                  {emailLabel}
-                </a>
-                {connectAfter}
+                {renderConnectLine(messages.connect.line)}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#737373]">
                 <a
