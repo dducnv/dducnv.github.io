@@ -1,31 +1,22 @@
 'use client';
 
-import React, { useTransition } from 'react';
-import { useRouter } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import React from 'react';
 import { locales, type Locale } from '@/i18n/config';
-import { setLocale } from '@/app/actions/locale';
+import { useSiteLocale } from './locale-provider';
 
 export function LocaleToggle() {
-  const router = useRouter();
-  const currentLocale = useLocale() as Locale;
-  const [isPending, startTransition] = useTransition();
+  const { locale: currentLocale, setLocale } = useSiteLocale();
 
   function handleSelect(nextLocale: Locale) {
     if (nextLocale === currentLocale) return;
-    startTransition(async () => {
-      await setLocale(nextLocale);
-      router.refresh();
-    });
+    setLocale(nextLocale);
   }
 
   return (
     <div
       role="group"
       aria-label="Language switcher"
-      className={`inline-flex items-center gap-3 text-xs tracking-wide transition-opacity ${
-        isPending ? 'opacity-60' : 'opacity-100'
-      }`}
+      className="inline-flex items-center gap-3 text-xs tracking-wide"
     >
       {locales.map((loc) => {
         const active = loc === currentLocale;

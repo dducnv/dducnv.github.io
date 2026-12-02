@@ -1,9 +1,8 @@
 import { Inter, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
 import type { Metadata } from "next";
 import React from "react";
+import { LocaleProvider } from "@/components/locale-provider";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,13 +21,14 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL("https://dducnv.dev"),
   title: {
-    default: "Nguyễn Văn Đức - Indie Developer & Software Engineer",
+    default: "Nguyễn Văn Đức — Mobile & Indie Game Developer",
     template: "%s | Nguyễn Văn Đức",
   },
   description:
-    "Indie mobile & web developer specializing in Flutter, Dart, Next.js, and Flame Engine. Creator of Unblox - Tap Block Away 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
+    "Lập trình viên di động, game indie và web tại Duc's Innovation Lab. Tác giả của Unblox 3D, Modipix, CyberSafe, Decopix, Tessera và Grutab.",
   keywords: [
     "Nguyễn Văn Đức",
+    "Duc Nguyen",
     "dducnv",
     "Duc's Innovation Lab",
     "Flutter developer",
@@ -60,24 +60,24 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: "https://dducnv.dev",
     siteName: "Nguyễn Văn Đức — Duc's Innovation Lab",
-    title: "Nguyễn Văn Đức - Indie Developer & Software Engineer",
+    title: "Nguyễn Văn Đức — Mobile & Indie Game Developer",
     description:
-      "Indie mobile & web developer building minimal, high-performance apps and games: Unblox - Tap Block Away 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
+      "Mobile, indie game, and web developer building minimal software at Duc's Innovation Lab.",
     images: [
       {
-        url: "/avatar.jpg",
-        width: 800,
-        height: 800,
-        alt: "Nguyễn Văn Đức - Indie Developer",
+        url: "/hanoi-layers/bg.jpg",
+        width: 832,
+        height: 1136,
+        alt: "Hanoi Editorial Illustration — Nguyễn Văn Đức",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nguyễn Văn Đức - Indie Developer & Software Engineer",
+    title: "Nguyễn Văn Đức — Mobile & Indie Game Developer",
     description:
-      "Creator of Unblox - Tap Block Away 3D, Decopix, Tessera Arcade, Modipix, CyberSafe, and Grutab.",
-    images: ["/avatar.jpg"],
+      "Creator of Unblox 3D, Modipix, CyberSafe, Decopix, Tessera, and Grutab.",
+    images: ["/hanoi-layers/bg.jpg"],
   },
   icons: {
     icon: [
@@ -89,25 +89,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
-  const messages = await getMessages();
-
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang="vi" suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="dRDnqYlJmIUyDeb5jrw2PprrJisSDrAXeU36j1BwzAg" />
       </head>
       <body className={`${inter.variable} ${newsreader.variable} font-sans antialiased bg-white text-zinc-900 selection:bg-zinc-200 selection:text-black`}>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <LocaleProvider>
           <div className="relative z-10">
             {children}
           </div>
-        </NextIntlClientProvider>
+        </LocaleProvider>
         <Analytics />
       </body>
     </html>

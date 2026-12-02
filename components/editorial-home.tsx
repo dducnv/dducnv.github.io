@@ -1,27 +1,27 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { useMessages, useTranslations } from 'next-intl';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { LocaleToggle } from './locale-toggle';
 import { HanoiArtwork } from './hanoi-artwork';
-
-interface ProjectItem {
-  id: string;
-  name: string;
-  description: string;
-  href: string;
-  external: boolean;
-}
+import { useSiteLocale } from './locale-provider';
 
 export function EditorialHome() {
-  const t = useTranslations();
+  const { messages } = useSiteLocale();
   const prefersReducedMotion = useReducedMotion();
-  const messages = useMessages() as {
-    projects: { items: ProjectItem[] };
-  };
+
+  useEffect(() => {
+    document.title = messages.metadata.title;
+  }, [messages.metadata.title]);
+
+  const [connectBefore, connectRest = ''] = messages.connect.line.split('<github>');
+  const [githubLabel, connectMid = ''] = connectRest.split('</github>');
+  const [betweenLinks, afterEmailPart = ''] = connectMid.split('<email>');
+  const [emailLabel, connectAfter = ''] = afterEmailPart.split('</email>');
+
+  const [bioBeforeFlag, bioAfterFlag = ''] = messages.bio.text.split('<flag></flag>');
 
   return (
     <div className="min-h-screen bg-[#161616] text-[#ededed] selection:bg-[#ededed] selection:text-[#161616]">
@@ -37,7 +37,7 @@ export function EditorialHome() {
             {/* Header: Name + Language Switcher */}
             <header className="flex items-baseline justify-between gap-4 mb-6">
               <h1 className="text-[15px] font-medium tracking-[-0.01em] text-[#ededed]">
-                {t('header.name')}
+                {messages.header.name}
               </h1>
               <LocaleToggle />
             </header>
@@ -45,22 +45,22 @@ export function EditorialHome() {
             {/* Concise Personal Bio */}
             <section className="text-[15px] leading-[1.75] text-[#d4d4d4]">
               <p>
-                {t.rich('bio.text', {
-                  flag: () => (
-                    <svg
-                      viewBox="0 0 30 20"
-                      aria-label="Vietnam"
-                      role="img"
-                      className="inline-block w-[15px] h-[10px] rounded-[1.5px] align-baseline ml-0.5 mr-0.5 translate-y-[0.5px]"
-                    >
-                      <rect width="30" height="20" fill="#DA251D" />
-                      <polygon
-                        points="15,4 16.47,8.53 21.23,8.53 17.38,11.33 18.85,15.85 15,13.05 11.15,15.85 12.62,11.33 8.77,8.53 13.53,8.53"
-                        fill="#FFFF00"
-                      />
-                    </svg>
-                  ),
-                })}
+                {bioBeforeFlag}
+                {messages.bio.text.includes('<flag></flag>') && (
+                  <svg
+                    viewBox="0 0 30 20"
+                    aria-label="Vietnam"
+                    role="img"
+                    className="inline-block w-[15px] h-[10px] rounded-[1.5px] align-baseline ml-0.5 mr-0.5 translate-y-[0.5px]"
+                  >
+                    <rect width="30" height="20" fill="#DA251D" />
+                    <polygon
+                      points="15,4 16.47,8.53 21.23,8.53 17.38,11.33 18.85,15.85 15,13.05 11.15,15.85 12.62,11.33 8.77,8.53 13.53,8.53"
+                      fill="#FFFF00"
+                    />
+                  </svg>
+                )}
+                {bioAfterFlag}
               </p>
             </section>
 
@@ -68,7 +68,7 @@ export function EditorialHome() {
             <section className="mt-14">
               <div className="flex items-center justify-between gap-4 mb-5">
                 <h2 className="text-[13px] font-normal text-[#737373]">
-                  {t('projects.heading')}
+                  {messages.projects.heading}
                 </h2>
                 <div className="flex items-center gap-4 text-[12px] text-[#737373]">
                   <a
@@ -77,7 +77,7 @@ export function EditorialHome() {
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-1 hover:text-[#ededed] transition-colors"
                   >
-                    <span>{t('connect.appStore')}</span>
+                    <span>{messages.connect.appStore}</span>
                     <ArrowUpRight
                       size={12}
                       className="text-[#737373] group-hover:text-[#ededed] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
@@ -89,7 +89,7 @@ export function EditorialHome() {
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-1 hover:text-[#ededed] transition-colors"
                   >
-                    <span>{t('connect.playStore')}</span>
+                    <span>{messages.connect.playStore}</span>
                     <ArrowUpRight
                       size={12}
                       className="text-[#737373] group-hover:text-[#ededed] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
@@ -111,7 +111,7 @@ export function EditorialHome() {
                         <span>{item.name}</span>
                         <ArrowUpRight
                           size={12}
-                          className="text-[#737373] group-hover:text-[#ededed] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                          className="text-[#737373] group-hover:text-[#ededed] transition-colors"
                         />
                       </a>
                     ) : (
@@ -133,29 +133,26 @@ export function EditorialHome() {
             {/* Connect */}
             <section className="mt-14">
               <h2 className="text-[13px] font-normal text-[#737373] mb-3">
-                {t('connect.heading')}
+                {messages.connect.heading}
               </h2>
               <p className="text-[14px] leading-[1.7] text-[#b5b5b5]">
-                {t.rich('connect.line', {
-                  github: (chunks) => (
-                    <a
-                      href="https://github.com/dducnv"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#ededed] underline underline-offset-4 decoration-[#4a4a4a] hover:decoration-[#ededed] transition-colors"
-                    >
-                      {chunks}
-                    </a>
-                  ),
-                  email: (chunks) => (
-                    <a
-                      href="mailto:contact.ducnv@gmail.com"
-                      className="text-[#ededed] underline underline-offset-4 decoration-[#4a4a4a] hover:decoration-[#ededed] transition-colors"
-                    >
-                      {chunks}
-                    </a>
-                  ),
-                })}
+                {connectBefore}
+                <a
+                  href="https://github.com/dducnv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#ededed] underline underline-offset-4 decoration-[#4a4a4a] hover:decoration-[#ededed] transition-colors"
+                >
+                  {githubLabel}
+                </a>
+                {betweenLinks}
+                <a
+                  href="mailto:contact.ducnv@gmail.com"
+                  className="text-[#ededed] underline underline-offset-4 decoration-[#4a4a4a] hover:decoration-[#ededed] transition-colors"
+                >
+                  {emailLabel}
+                </a>
+                {connectAfter}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#737373]">
                 <a
@@ -164,13 +161,13 @@ export function EditorialHome() {
                   rel="noopener noreferrer"
                   className="hover:text-[#ededed] transition-colors"
                 >
-                  {t('connect.linkedin')}
+                  {messages.connect.linkedin}
                 </a>
                 <Link
                   href="/terms-of-service"
                   className="hover:text-[#ededed] transition-colors"
                 >
-                  {t('connect.terms')}
+                  {messages.connect.terms}
                 </Link>
               </div>
             </section>

@@ -1,47 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getLocale, getTranslations } from 'next-intl/server';
 import { EditorialHome } from '@/components';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([
-    getTranslations('metadata'),
-    getLocale(),
-  ]);
-
-  const title = t('title');
-  const description = t('description');
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: '/',
-    },
-    openGraph: {
-      type: 'website',
-      locale: locale === 'vi' ? 'vi_VN' : 'en_US',
-      alternateLocale: [locale === 'vi' ? 'en_US' : 'vi_VN'],
-      url: 'https://dducnv.dev',
-      title,
-      description,
-      images: [
-        {
-          url: '/hanoi-layers/bg.jpg',
-          width: 832,
-          height: 1136,
-          alt: 'Hanoi Editorial Illustration — Duc Nguyen',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: ['/hanoi-layers/bg.jpg'],
-    },
-  };
-}
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 
 const homeJsonLd = {
   '@context': 'https://schema.org',
