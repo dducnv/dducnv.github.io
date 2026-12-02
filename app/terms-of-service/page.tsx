@@ -6,7 +6,7 @@ import { Navbar, Footer } from '@/components';
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
-    'General Terms of Service for applications, games, and tools developed by Nguyễn Văn Đức (DucInnovaLab / Duc’s Innovation Lab).',
+    'General Terms of Service for applications, games, and tools developed by Nguyễn Văn Đức (Duc’s Innovation Lab).',
 };
 
 const coveredApps = [
@@ -44,7 +44,7 @@ export default function TermsOfServicePage() {
                 of mobile applications, games, browser extensions, and related services
                 (collectively, the &ldquo;Services&rdquo; or &ldquo;Apps&rdquo;) published by{' '}
                 <strong className="font-medium text-zinc-900">
-                  Nguyễn Văn Đức (DucInnovaLab / Duc&apos;s Innovation Lab)
+                  Nguyễn Văn Đức (Duc&apos;s Innovation Lab)
                 </strong>{' '}
                 (&ldquo;Developer&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;).
               </p>
@@ -209,7 +209,7 @@ export default function TermsOfServicePage() {
               <p>
                 All rights, title, and interest in and to the Apps (excluding your user-owned
                 content and third-party open-source components), including code, UI/UX designs,
-                graphics, shaders, audio, and trademarks, belong to Nguyễn Văn Đức / DucInnovaLab.
+                graphics, shaders, audio, and trademarks, belong to Nguyễn Văn Đức / Duc&apos;s Innovation Lab.
               </p>
             </section>
 
@@ -262,7 +262,7 @@ export default function TermsOfServicePage() {
               <div className="border border-zinc-200 rounded-xl p-5 bg-zinc-50/60 text-sm space-y-1.5">
                 <p>
                   <strong className="font-medium text-zinc-900">Developer / Trader:</strong> Nguyễn
-                  Văn Đức (DucInnovaLab / Duc&apos;s Innovation Lab)
+                  Văn Đức (Duc&apos;s Innovation Lab)
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-900">Email:</strong>{' '}
@@ -279,7 +279,7 @@ export default function TermsOfServicePage() {
                     href="/"
                     className="text-zinc-900 underline underline-offset-4 hover:text-zinc-500"
                   >
-                    https://dducnv.github.io
+                    https://dducnv.dev
                   </Link>
                 </p>
                 <p>

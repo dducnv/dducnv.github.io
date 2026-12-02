@@ -182,6 +182,27 @@ export default function Home() {
                 </div>
               </div>
             </div>
+
+            {/* Project 07: Unblox 3D */}
+            <div className="group flex flex-col">
+              <span className="text-sm font-light text-zinc-400 mb-6 block">07</span>
+              <h3 className="text-3xl md:text-4xl font-light tracking-tight text-zinc-900 mb-4 group-hover:text-zinc-500 transition-colors">Unblox 3D</h3>
+              <p className="text-base text-zinc-600 leading-relaxed mb-8 max-w-md">
+                Game giải đố khối 3D xoay 360 độ với cơ chế Tap-away chiến thuật.
+                Giải phóng các khối liên kết qua hơn 20 công trình 3D độc đáo, chơi thư giãn không giới hạn thời gian.
+              </p>
+              <div className="mt-auto">
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {['Flutter', '3D Puzzle', 'Game'].map(tag => (
+                    <span key={tag} className="text-xs font-medium text-zinc-500 bg-zinc-100 px-3 py-1 rounded-full">{tag}</span>
+                  ))}
+                </div>
+                <div className="flex flex-col sm:flex-row gap-6">
+                  <a href="https://play.google.com/store/apps/details?id=com.unblox3d.game" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm font-medium tracking-tight text-zinc-900 hover:text-zinc-500 transition-colors">Play Store <ArrowUpRight size={16} className="text-zinc-400" /></a>
+                  <a href="https://apps.apple.com/app/tap-block-away-3d-unblox/id6827626889" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm font-medium tracking-tight text-zinc-900 hover:text-zinc-500 transition-colors">App Store <ArrowUpRight size={16} className="text-zinc-400" /></a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>

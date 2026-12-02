@@ -230,7 +230,7 @@ const page = () => {
               href="/unblox-3d/term"
               className="text-blue-600 underline font-medium"
             >
-              https://dducnv.github.io/unblox-3d/term
+              https://dducnv.dev/unblox-3d/term
             </Link>
           </li>
         </ul>

@@ -179,7 +179,7 @@ export default function DecopixLandingPage() {
 
       {/* Footer */}
       <footer className="w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between py-6 mt-8 border-t border-zinc-800 text-xs text-zinc-500 gap-3">
-        <p>© {new Date().getFullYear()} Decopix • DucInnovaLab. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Decopix • Duc&apos;s Innovation Lab. All rights reserved.</p>
         <div className="flex gap-4">
           <Link
             href="/decopix/privacy-policy"

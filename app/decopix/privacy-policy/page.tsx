@@ -122,8 +122,8 @@ const page = () => {
         </p>
         <ul className="list-disc pl-10">
           <li><strong>Email:</strong> <Link href="mailto:contact.ducnv@gmail.com" className="text-blue-600 underline">contact.ducnv@gmail.com</Link></li>
-          <li><strong>Developer:</strong> DucInnovaLab / Nguyễn Văn Đức</li>
-          <li><strong>Website:</strong> <Link href="https://dducnv.github.io" className="text-blue-600 underline">https://dducnv.github.io</Link></li>
+          <li><strong>Developer:</strong> Duc&apos;s Innovation Lab / Nguyễn Văn Đức</li>
+          <li><strong>Website:</strong> <Link href="https://dducnv.dev" className="text-blue-600 underline">https://dducnv.dev</Link></li>
         </ul>
 
         <div className="mt-8 p-4 bg-gray-100 rounded-lg">

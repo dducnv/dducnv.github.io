@@ -17,7 +17,7 @@ const page = () => {
           <strong>Effective Date:</strong> October 4, 2026
         </p>
         <p className="mt-4">
-          Welcome to <strong>Decopix</strong> (&ldquo;the App&rdquo;), developed by DucInnovaLab. By downloading, accessing, or using Decopix on iOS or Android, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the application.
+          Welcome to <strong>Decopix</strong> (&ldquo;the App&rdquo;), developed by Duc&apos;s Innovation Lab. By downloading, accessing, or using Decopix on iOS or Android, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the application.
         </p>
 
         <h2 className="font-bold">1. Acceptance of Terms</h2>
@@ -57,7 +57,7 @@ const page = () => {
 
         <h2 className="font-bold">4. Intellectual Property</h2>
         <ul className="list-disc pl-10">
-          <li>All rights, title, and interest in and to Decopix (excluding your personal photos), including but not limited to the app name, branding, logo, UI/UX designs, shaders, icons, and proprietary algorithms, are owned by DucInnovaLab.</li>
+          <li>All rights, title, and interest in and to Decopix (excluding your personal photos), including but not limited to the app name, branding, logo, UI/UX designs, shaders, icons, and proprietary algorithms, are owned by Duc&apos;s Innovation Lab.</li>
         </ul>
 
         <h2 className="font-bold">5. Disclaimer of Warranties</h2>
@@ -68,7 +68,7 @@ const page = () => {
 
         <h2 className="font-bold">6. Limitation of Liability</h2>
         <ul className="list-disc pl-10">
-          <li>To the maximum extent permitted by applicable law, DucInnovaLab and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your access to or use of the application.</li>
+          <li>To the maximum extent permitted by applicable law, Duc&apos;s Innovation Lab and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your access to or use of the application.</li>
         </ul>
 
         <h2 className="font-bold">7. Termination</h2>
@@ -87,8 +87,8 @@ const page = () => {
           <li>If you have any questions or concerns regarding these Terms of Service, please reach out to us at:
             <ul className="list-disc pl-8 mt-1">
               <li><strong>Email:</strong> <Link href="mailto:contact.ducnv@gmail.com" className="text-blue-600 underline">contact.ducnv@gmail.com</Link></li>
-              <li><strong>Developer:</strong> DucInnovaLab / Nguyễn Văn Đức</li>
-              <li><strong>Website:</strong> <Link href="https://dducnv.github.io" className="text-blue-600 underline">https://dducnv.github.io</Link></li>
+              <li><strong>Developer:</strong> Duc&apos;s Innovation Lab / Nguyễn Văn Đức</li>
+              <li><strong>Website:</strong> <Link href="https://dducnv.dev" className="text-blue-600 underline">https://dducnv.dev</Link></li>
             </ul>
           </li>
         </ul>

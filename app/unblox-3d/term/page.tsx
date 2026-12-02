@@ -230,7 +230,7 @@ const page = () => {
               href="/unblox-3d/privacy-policy"
               className="text-blue-600 underline font-medium"
             >
-              https://dducnv.github.io/unblox-3d/privacy-policy
+              https://dducnv.dev/unblox-3d/privacy-policy
             </Link>
           </li>
         </ul>

@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://dducnv.github.io"),
+  metadataBase: new URL("https://dducnv.dev"),
   title: {
     default: "Nguyễn Văn Đức - Software Engineer Portfolio",
     template: "%s | Nguyễn Văn Đức",

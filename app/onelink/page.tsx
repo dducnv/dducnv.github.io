@@ -14,7 +14,7 @@ const socialLinks = [
         icon: <FaGooglePlay className="w-7 h-7" />,
     },
     {
-        href: 'https://dducnv.github.io',
+        href: 'https://dducnv.dev',
         label: 'Portfolio',
         icon: <FaGlobe className="w-7 h-7" />,
     },
