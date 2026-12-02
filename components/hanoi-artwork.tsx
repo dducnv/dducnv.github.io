@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 // Gentle prevailing left-to-right sky breezes (rendered behind city-foreground.webp)
 const SKY_BREEZES = [
@@ -37,11 +37,13 @@ const PETALS = [
 ] as const;
 
 export function HanoiArtwork() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65, ease: 'easeOut' }}
+      transition={{ duration: 0.55, ease: 'easeOut' }}
       className="relative w-full aspect-[832/1136] rounded-xl overflow-hidden border border-white/[0.08] bg-[#1e1d1c] shadow-[0_24px_60px_rgba(0,0,0,0.45)] select-none"
     >
       {/* Layer 1: Clean Sky Backdrop */}
@@ -50,83 +52,94 @@ export function HanoiArtwork() {
         alt="Editorial gouache illustration of Hanoi — skyline, Nhat Tan bridge, Hoan Kiem lake, Turtle Tower, The Huc bridge, and Old Quarter"
         fill
         priority
+        unoptimized
         sizes="(max-width: 1024px) 100vw, 400px"
         className="object-cover object-center"
       />
 
       {/* Layer 2: Unidirectional Seamless Cloud Drift (BEHIND the City Skyline) */}
-      {/* Higher-altitude clouds: slower steady left-to-right drift */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{ x: ['0%', '100%'] }}
+          animate={prefersReducedMotion ? undefined : { x: ['0%', '100%'] }}
           transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-0"
+          className="absolute inset-0 transform-gpu will-change-transform"
         >
           <Image
             src="/hanoi-layers/clouds.webp"
             alt=""
             fill
+            priority
+            unoptimized
             sizes="(max-width: 1024px) 100vw, 400px"
             className="object-cover object-center"
           />
         </motion.div>
-        <motion.div
-          animate={{ x: ['-100%', '0%'] }}
-          transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-0"
-        >
-          <Image
-            src="/hanoi-layers/clouds.webp"
-            alt=""
-            fill
-            sizes="(max-width: 1024px) 100vw, 400px"
-            className="object-cover object-center"
-          />
-        </motion.div>
+        {!prefersReducedMotion && (
+          <motion.div
+            animate={{ x: ['-100%', '0%'] }}
+            transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-0 transform-gpu will-change-transform"
+          >
+            <Image
+              src="/hanoi-layers/clouds.webp"
+              alt=""
+              fill
+              unoptimized
+              sizes="(max-width: 1024px) 100vw, 400px"
+              className="object-cover object-center"
+            />
+          </motion.div>
+        )}
       </div>
 
-      {/* Closer-altitude cloud: slightly faster steady left-to-right drift */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{ x: ['0%', '100%'] }}
+          animate={prefersReducedMotion ? undefined : { x: ['0%', '100%'] }}
           transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-0"
+          className="absolute inset-0 transform-gpu will-change-transform"
         >
           <Image
             src="/hanoi-layers/cloud-left.webp"
             alt=""
             fill
+            priority
+            unoptimized
             sizes="(max-width: 1024px) 100vw, 400px"
             className="object-cover object-center"
           />
         </motion.div>
-        <motion.div
-          animate={{ x: ['-100%', '0%'] }}
-          transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-0"
-        >
-          <Image
-            src="/hanoi-layers/cloud-left.webp"
-            alt=""
-            fill
-            sizes="(max-width: 1024px) 100vw, 400px"
-            className="object-cover object-center"
-          />
-        </motion.div>
+        {!prefersReducedMotion && (
+          <motion.div
+            animate={{ x: ['-100%', '0%'] }}
+            transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-0 transform-gpu will-change-transform"
+          >
+            <Image
+              src="/hanoi-layers/cloud-left.webp"
+              alt=""
+              fill
+              unoptimized
+              sizes="(max-width: 1024px) 100vw, 400px"
+              className="object-cover object-center"
+            />
+          </motion.div>
+        )}
       </div>
 
       {/* Subtle Sky Breezes (behind city towers) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {SKY_BREEZES.map((b) => (
-          <motion.span
-            key={b.id}
-            style={{ top: b.top, left: b.left, width: b.w }}
-            animate={{ x: [-20, 48], opacity: [0, 0.5, 0] }}
-            transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, ease: 'linear' }}
-            className="absolute h-[1.5px] rounded-full bg-[#F6F1E4]/85"
-          />
-        ))}
-      </div>
+      {!prefersReducedMotion && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {SKY_BREEZES.map((b) => (
+            <motion.span
+              key={b.id}
+              style={{ top: b.top, left: b.left, width: b.w }}
+              animate={{ x: [-20, 48], opacity: [0, 0.5, 0] }}
+              transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, ease: 'linear' }}
+              className="absolute h-[1.5px] rounded-full bg-[#F6F1E4]/85 transform-gpu will-change-transform"
+            />
+          ))}
+        </div>
+      )}
 
       {/* Layer 3: Separated City Skyline, Nhat Tan Bridge & Lower Terrain (IN FRONT of Clouds) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -135,61 +148,66 @@ export function HanoiArtwork() {
           alt=""
           fill
           priority
+          unoptimized
           sizes="(max-width: 1024px) 100vw, 400px"
           className="object-cover object-center"
         />
       </div>
 
       {/* Layer 4: River Flow, Lake Ripples & Falling Petals */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {RIVER_STREAMS.map((r) => (
-          <motion.span
-            key={r.id}
-            style={{ top: r.top, left: r.left, width: r.w, rotate: '-18deg' }}
-            animate={{ x: [-14, 30], y: [4.5, -9.7], opacity: [0, 0.72, 0] }}
-            transition={{ duration: r.dur, delay: r.delay, repeat: Infinity, ease: 'linear' }}
-            className="absolute h-[2px] rounded-full bg-[#F6F1E4]/80"
-          />
-        ))}
+      {!prefersReducedMotion && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {RIVER_STREAMS.map((r) => (
+            <motion.span
+              key={r.id}
+              style={{ top: r.top, left: r.left, width: r.w, rotate: '-18deg' }}
+              animate={{ x: [-14, 30], y: [4.5, -9.7], opacity: [0, 0.72, 0] }}
+              transition={{ duration: r.dur, delay: r.delay, repeat: Infinity, ease: 'linear' }}
+              className="absolute h-[2px] rounded-full bg-[#F6F1E4]/80 transform-gpu will-change-transform"
+            />
+          ))}
 
-        {LAKE_RIPPLES.map((l) => (
-          <motion.span
-            key={l.id}
-            style={{ top: l.top, left: l.left, width: l.w }}
-            animate={{ x: [-6, 14, -6], opacity: [0.18, 0.68, 0.18], scaleX: [0.9, 1.1, 0.9] }}
-            transition={{ duration: l.dur, delay: l.delay, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute h-[1.8px] rounded-full bg-[#F6F1E4]/75"
-          />
-        ))}
+          {LAKE_RIPPLES.map((l) => (
+            <motion.span
+              key={l.id}
+              style={{ top: l.top, left: l.left, width: l.w }}
+              animate={{ x: [-6, 14, -6], opacity: [0.18, 0.68, 0.18], scaleX: [0.9, 1.1, 0.9] }}
+              transition={{ duration: l.dur, delay: l.delay, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute h-[1.8px] rounded-full bg-[#F6F1E4]/75 transform-gpu will-change-transform"
+            />
+          ))}
 
-        {PETALS.map((p) => (
-          <motion.span
-            key={p.id}
-            style={{ left: p.left, top: p.top, width: p.w, height: p.h, backgroundColor: p.color }}
-            animate={{
-              x: [0, p.dx * 0.45, p.dx],
-              y: [0, p.dy * 0.45, p.dy],
-              rotate: [0, 140, 260],
-              opacity: [0, 0.92, 0.9, 0],
-            }}
-            transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute rounded-full"
-          />
-        ))}
-      </div>
+          {PETALS.map((p) => (
+            <motion.span
+              key={p.id}
+              style={{ left: p.left, top: p.top, width: p.w, height: p.h, backgroundColor: p.color }}
+              animate={{
+                x: [0, p.dx * 0.45, p.dx],
+                y: [0, p.dy * 0.45, p.dy],
+                rotate: [0, 140, 260],
+                opacity: [0, 0.92, 0.9, 0],
+              }}
+              transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute rounded-full transform-gpu will-change-transform"
+            />
+          ))}
+        </div>
+      )}
 
       {/* Layer 5: Foreground Meadow Flowers & Grass (gentle natural breeze sway) */}
       <motion.div
         aria-hidden="true"
-        animate={{ skewX: [-1.4, 1.8, -1.4] }}
+        animate={prefersReducedMotion ? undefined : { skewX: [-1.4, 1.8, -1.4] }}
         transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
         style={{ transformOrigin: '18% 100%' }}
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 transform-gpu will-change-transform"
       >
         <Image
           src="/hanoi-layers/flowers-left.webp"
           alt=""
           fill
+          priority
+          unoptimized
           sizes="(max-width: 1024px) 100vw, 400px"
           className="object-cover object-center"
         />
@@ -197,15 +215,17 @@ export function HanoiArtwork() {
 
       <motion.div
         aria-hidden="true"
-        animate={{ skewX: [-1.5, 2.0, -1.5] }}
+        animate={prefersReducedMotion ? undefined : { skewX: [-1.5, 2.0, -1.5] }}
         transition={{ duration: 4.4, delay: 0.6, repeat: Infinity, ease: 'easeInOut' }}
         style={{ transformOrigin: '80% 100%' }}
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 transform-gpu will-change-transform"
       >
         <Image
           src="/hanoi-layers/flowers-right.webp"
           alt=""
           fill
+          priority
+          unoptimized
           sizes="(max-width: 1024px) 100vw, 400px"
           className="object-cover object-center"
         />

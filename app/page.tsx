@@ -1,24 +1,44 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { EditorialHome } from '@/components';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('metadata');
+  const [t, locale] = await Promise.all([
+    getTranslations('metadata'),
+    getLocale(),
+  ]);
+
+  const title = t('title');
+  const description = t('description');
 
   return {
-    title: t('title'),
-    description: t('description'),
+    title,
+    description,
     alternates: {
       canonical: '/',
     },
     openGraph: {
-      title: t('title'),
-      description: t('description'),
+      type: 'website',
+      locale: locale === 'vi' ? 'vi_VN' : 'en_US',
+      alternateLocale: [locale === 'vi' ? 'en_US' : 'vi_VN'],
+      url: 'https://dducnv.dev',
+      title,
+      description,
+      images: [
+        {
+          url: '/hanoi-layers/bg.jpg',
+          width: 832,
+          height: 1136,
+          alt: 'Hanoi Editorial Illustration — Duc Nguyen',
+        },
+      ],
     },
     twitter: {
-      title: t('title'),
-      description: t('description'),
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/hanoi-layers/bg.jpg'],
     },
   };
 }
@@ -29,6 +49,7 @@ const homeJsonLd = {
     {
       '@type': 'Person',
       name: 'Nguyễn Văn Đức',
+      alternateName: 'Duc Nguyen',
       url: 'https://dducnv.dev',
       email: 'mailto:contact.ducnv@gmail.com',
       jobTitle: 'Mobile & Indie Game Developer',
@@ -43,6 +64,7 @@ const homeJsonLd = {
       '@type': 'WebSite',
       name: "Nguyễn Văn Đức — Duc's Innovation Lab",
       url: 'https://dducnv.dev',
+      inLanguage: ['vi', 'en'],
     },
   ],
 };

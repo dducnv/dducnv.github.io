@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useMessages, useTranslations } from 'next-intl';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { LocaleToggle } from './locale-toggle';
 import { HanoiArtwork } from './hanoi-artwork';
@@ -17,6 +18,7 @@ interface ProjectItem {
 
 export function EditorialHome() {
   const t = useTranslations();
+  const prefersReducedMotion = useReducedMotion();
   const messages = useMessages() as {
     projects: { items: ProjectItem[] };
   };
@@ -26,7 +28,12 @@ export function EditorialHome() {
       <div className="max-w-[980px] mx-auto px-6 sm:px-10 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Editorial Text, Bio, Projects, Connect */}
-          <main className="lg:col-span-7 max-w-[540px]">
+          <motion.main
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="lg:col-span-7 max-w-[540px]"
+          >
             {/* Header: Name + Language Switcher */}
             <header className="flex items-baseline justify-between gap-4 mb-6">
               <h1 className="text-[15px] font-medium tracking-[-0.01em] text-[#ededed]">
@@ -104,7 +111,7 @@ export function EditorialHome() {
                         <span>{item.name}</span>
                         <ArrowUpRight
                           size={12}
-                          className="text-[#737373] group-hover:text-[#ededed] transition-colors"
+                          className="text-[#737373] group-hover:text-[#ededed] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                         />
                       </a>
                     ) : (
@@ -167,7 +174,7 @@ export function EditorialHome() {
                 </Link>
               </div>
             </section>
-          </main>
+          </motion.main>
 
           {/* Right Column: Sticky Animated Hanoi Illustration */}
           <aside className="lg:col-span-5 lg:sticky lg:top-20 w-full max-w-[400px] lg:max-w-none mx-auto">
