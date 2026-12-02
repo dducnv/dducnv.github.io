@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 export const Footer = () => {
   return (
@@ -10,6 +11,9 @@ export const Footer = () => {
         </a>
       </div>
       <div className="flex flex-col items-start md:items-end gap-1">
+        <Link href="/terms-of-service" className="text-sm font-medium tracking-tight text-zinc-500 hover:text-zinc-900 transition-colors">
+          Terms of Service
+        </Link>
         <p className="text-sm font-medium tracking-tight text-zinc-400">Built with Next.js 15</p>
         <p className="text-sm font-medium tracking-tight text-zinc-500">© 2026 Nguyễn Văn Đức</p>
       </div>

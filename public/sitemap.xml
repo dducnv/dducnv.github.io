@@ -55,6 +55,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://dducnv.github.io/terms-of-service</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://dducnv.github.io/Modipix/privacy-policy</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
