@@ -1,12 +1,21 @@
-import { Inter } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next"
+import { Inter, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
 import type { Metadata } from "next";
 import React from "react";
 import "./globals.css";
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin", "vietnamese"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -80,21 +89,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="dRDnqYlJmIUyDeb5jrw2PprrJisSDrAXeU36j1BwzAg" />
       </head>
-      <body className={`${inter.variable} font-sans antialiased bg-white text-zinc-900 selection:bg-gray-200 selection:text-black`}>
-        
-        <div className="relative z-10">
-          {children}
-        </div>
+      <body className={`${inter.variable} ${newsreader.variable} font-sans antialiased bg-white text-zinc-900 selection:bg-zinc-200 selection:text-black`}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <div className="relative z-10">
+            {children}
+          </div>
+        </NextIntlClientProvider>
         <Analytics />
       </body>
     </html>

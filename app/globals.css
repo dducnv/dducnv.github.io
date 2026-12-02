@@ -4,11 +4,16 @@
 
 :root {
   --font-inter: "Inter", sans-serif;
+  --font-newsreader: "Newsreader", Georgia, serif;
 }
 
 body {
   font-family: var(--font-inter), sans-serif;
   @apply bg-[#FFFFFF] text-[#000000] antialiased;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-newsreader), Georgia, serif;
 }
 
 .font-mono {

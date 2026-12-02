@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "title": "Duc Nguyen",
+    "description": "Mobile, game, and web developer building minimal software at Duc's Innovation Lab."
+  },
+  "header": {
+    "name": "Duc Nguyen"
+  },
+  "bio": {
+    "text": "Mobile and indie game developer from Vietnam <flag></flag>. Into rock music, tinkering with IoT devices, wiring, and plumbing."
+  },
+  "projects": {
+    "heading": "Projects",
+    "items": [
+      {
+        "id": "unblox-3d",
+        "name": "Unblox 3D",
+        "description": "360° tap-away block puzzle.",
+        "href": "/unblox-3d",
+        "external": false
+      },
+      {
+        "id": "modipix",
+        "name": "Modipix",
+        "description": "3D LUT photo color grading.",
+        "href": "https://modipix.app",
+        "external": true
+      },
+      {
+        "id": "cybersafe",
+        "name": "CyberSafe",
+        "description": "Offline AES-256 password vault.",
+        "href": "/cybersafe",
+        "external": false
+      },
+      {
+        "id": "decopix",
+        "name": "Decopix",
+        "description": "Neo-Pop frames and collage.",
+        "href": "/decopix",
+        "external": false
+      },
+      {
+        "id": "tessera",
+        "name": "Tessera",
+        "description": "Retro arcade block anthology.",
+        "href": "/tessera-game",
+        "external": false
+      },
+      {
+        "id": "grutab",
+        "name": "Grutab",
+        "description": "Smart New Tab & vocabulary.",
+        "href": "https://chromewebstore.google.com/detail/grutab-productivity-new-t/gemckigcdeknjmbldiciafomclkoafok",
+        "external": true
+      },
+      {
+        "id": "battleship",
+        "name": "Battleship",
+        "description": "Real-time naval strategy.",
+        "href": "https://battleship-p2p.vercel.app",
+        "external": true
+      }
+    ]
+  },
+  "connect": {
+    "heading": "Connect",
+    "line": "Reach me at <email>contact.ducnv@gmail.com</email>.",
+    "linkedin": "LinkedIn",
+    "appStore": "App Store",
+    "playStore": "Play Store",
+    "terms": "Terms"
+  }
+}

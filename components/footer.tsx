@@ -14,7 +14,7 @@ export const Footer = () => {
         <Link href="/terms-of-service" className="text-sm font-medium tracking-tight text-zinc-500 hover:text-zinc-900 transition-colors">
           Terms of Service
         </Link>
-        <p className="text-sm font-medium tracking-tight text-zinc-400">Built with Next.js 15</p>
+        <p className="text-sm font-medium tracking-tight text-zinc-400">Built with Next.js 16</p>
         <p className="text-sm font-medium tracking-tight text-zinc-500">© 2026 Nguyễn Văn Đức</p>
       </div>
     </footer>

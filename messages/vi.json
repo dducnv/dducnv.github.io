@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "title": "Nguyễn Văn Đức",
+    "description": "Lập trình viên di động, game indie và web tại Duc's Innovation Lab."
+  },
+  "header": {
+    "name": "Nguyễn Văn Đức"
+  },
+  "bio": {
+    "text": "Lập trình viên di động và game indie. Thích nhạc rock, vọc vạch thiết bị IoT, sửa điện và lắp ống nước."
+  },
+  "projects": {
+    "heading": "Dự án",
+    "items": [
+      {
+        "id": "unblox-3d",
+        "name": "Unblox 3D",
+        "description": "Giải đố khối 3D xoay 360°.",
+        "href": "/unblox-3d",
+        "external": false
+      },
+      {
+        "id": "modipix",
+        "name": "Modipix",
+        "description": "Chỉnh màu ảnh 3D LUT.",
+        "href": "https://modipix.app",
+        "external": true
+      },
+      {
+        "id": "cybersafe",
+        "name": "CyberSafe",
+        "description": "Kho mật khẩu AES-256 cục bộ.",
+        "href": "/cybersafe",
+        "external": false
+      },
+      {
+        "id": "decopix",
+        "name": "Decopix",
+        "description": "Khung ảnh Neo-Pop & ghép lưới.",
+        "href": "/decopix",
+        "external": false
+      },
+      {
+        "id": "tessera",
+        "name": "Tessera",
+        "description": "Tuyển tập xếp gạch retro.",
+        "href": "/tessera-game",
+        "external": false
+      },
+      {
+        "id": "grutab",
+        "name": "Grutab",
+        "description": "New Tab tự phân nhóm & từ vựng.",
+        "href": "https://chromewebstore.google.com/detail/grutab-productivity-new-t/gemckigcdeknjmbldiciafomclkoafok",
+        "external": true
+      },
+      {
+        "id": "battleship",
+        "name": "Battleship",
+        "description": "Bắn tàu thời gian thực.",
+        "href": "https://battleship-p2p.vercel.app",
+        "external": true
+      }
+    ]
+  },
+  "connect": {
+    "heading": "Kết nối",
+    "line": "Liên hệ qua <email>contact.ducnv@gmail.com</email>.",
+    "linkedin": "LinkedIn",
+    "appStore": "App Store",
+    "playStore": "Play Store",
+    "terms": "Điều khoản"
+  }
+}
