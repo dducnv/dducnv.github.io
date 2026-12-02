@@ -3,7 +3,8 @@
 import React, { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
-import { LOCALE_COOKIE, locales, type Locale } from '@/i18n/config';
+import { locales, type Locale } from '@/i18n/config';
+import { setLocale } from '@/app/actions/locale';
 
 export function LocaleToggle() {
   const router = useRouter();
@@ -12,8 +13,8 @@ export function LocaleToggle() {
 
   function handleSelect(nextLocale: Locale) {
     if (nextLocale === currentLocale) return;
-    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
-    startTransition(() => {
+    startTransition(async () => {
+      await setLocale(nextLocale);
       router.refresh();
     });
   }
