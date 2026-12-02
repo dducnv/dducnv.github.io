@@ -1,87 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://dducnv.dev/blog</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <loc>https://dducnv.dev/</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://dducnv.dev/cybersafe/en</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <loc>https://dducnv.dev/unblox-3d</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://dducnv.dev/cybersafe/en/privacy-policy</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <loc>https://dducnv.dev/decopix</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://dducnv.dev/cybersafe/en/terms-of-service</loc>
+        <loc>https://dducnv.dev/modipix</loc>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/tessera-game</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
     </url>
     <url>
         <loc>https://dducnv.dev/cybersafe</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/grutab</loc>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://dducnv.dev/cybersafe/vi</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://dducnv.dev/cybersafe/vi/privacy-policy</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://dducnv.dev/cybersafe/vi/terms-of-service</loc>
+        <loc>https://dducnv.dev/blog</loc>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://dducnv.dev/gallery</loc>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://dducnv.dev/onelink</loc>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://dducnv.dev/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://dducnv.dev/terms-of-service</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://dducnv.dev/Modipix/privacy-policy</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://dducnv.dev/Modipix/terms-of-service</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://dducnv.dev/tetrafall-game/privacy-policy</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://dducnv.dev/work</loc>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://dducnv.dev/congcu</loc>
+        <loc>https://dducnv.dev/terms-of-service</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/unblox-3d/privacy-policy</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/unblox-3d/term</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/decopix/privacy-policy</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/decopix/terms-of-service</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/modipix/privacy-policy</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/modipix/terms-of-service</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/tessera-game/privacy-policy</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/tetrafall-game/privacy-policy</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/grutab/privacy-policy</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/cybersafe/en</loc>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/cybersafe/en/privacy-policy</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/cybersafe/en/terms-of-service</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/cybersafe/vi</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/cybersafe/vi/privacy-policy</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dducnv.dev/cybersafe/vi/terms-of-service</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
     </url>
 </urlset>

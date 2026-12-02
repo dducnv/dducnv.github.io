@@ -5,6 +5,16 @@ export async function generateMetadata() {
     title: "Unblox 3D - Terms of Use",
     description:
       "Terms of Use and Lifetime VIP (Pro) Policy for Unblox 3D: 3D Blocks Puzzle Game. Clear breakdown of Pro privileges, free per-level revives and hints, and optional rewarded ads.",
+    alternates: {
+      canonical: "/unblox-3d/term",
+    },
+    openGraph: {
+      type: "website",
+      url: "https://dducnv.dev/unblox-3d/term",
+      title: "Unblox 3D - Terms of Use",
+      description:
+        "Terms of Use and Lifetime VIP (Pro) Policy for Unblox 3D: 3D Blocks Puzzle Game.",
+    },
   };
 }
 

@@ -5,6 +5,16 @@ export async function generateMetadata() {
     title: "Unblox 3D - Privacy Policy",
     description:
       "Privacy Policy for Unblox 3D: 3D Blocks Puzzle Game. Learn how we collect, use, and protect your information while you play.",
+    alternates: {
+      canonical: "/unblox-3d/privacy-policy",
+    },
+    openGraph: {
+      type: "website",
+      url: "https://dducnv.dev/unblox-3d/privacy-policy",
+      title: "Unblox 3D - Privacy Policy",
+      description:
+        "Privacy Policy for Unblox 3D: 3D Blocks Puzzle Game.",
+    },
   };
 }
 

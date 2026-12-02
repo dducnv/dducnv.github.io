@@ -5,6 +5,23 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Decopix: Creative Photo Studio, Doodle Borders & Retro Print',
   description: 'Transform your photos with Neo-Brutalism aesthetics, doodle borders along curves, retro instant print, digicam timestamps, and smart palette frames. 100% on-device privacy.',
+  keywords: ['Decopix', 'Photo Frame', 'Collage Maker', 'PFP Maker', 'Doodle Borders', "Duc's Innovation Lab"],
+  alternates: {
+    canonical: '/decopix',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://dducnv.dev/decopix',
+    title: 'Decopix: Creative Photo Studio, Doodle Borders & Retro Print',
+    description: 'Creative photo frame, collage, and PFP studio with 100% on-device privacy.',
+    images: [{ url: '/decopix.png', width: 512, height: 512, alt: 'Decopix App Icon' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Decopix: Creative Photo Studio, Doodle Borders & Retro Print',
+    description: 'Creative photo frame, collage, and PFP studio with 100% on-device privacy.',
+    images: ['/decopix.png'],
+  },
 };
 
 export default function DecopixLandingPage() {

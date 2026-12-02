@@ -13,6 +13,23 @@ const pixelFont = Press_Start_2P({
 export const metadata: Metadata = {
   title: "Tessera: Classic Block Puzzle - Retro Vibes, Modern Moves!",
   description: "Ready to dominate the world of falling blocks? Tessera blends nostalgic 8-bit vibes with 7 epic game modes. Download now!",
+  keywords: ["Tessera", "Tessera Arcade", "Block Puzzle", "Retro Puzzle Game", "Duc's Innovation Lab"],
+  alternates: {
+    canonical: "/tessera-game",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://dducnv.dev/tessera-game",
+    title: "Tessera: Classic Block Puzzle - Retro Vibes, Modern Moves!",
+    description: "Tessera blends nostalgic 8-bit vibes with 7 epic block puzzle game modes.",
+    images: [{ url: "/tessera-logo.png", alt: "Tessera Arcade Logo" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "Tessera: Classic Block Puzzle - Retro Vibes, Modern Moves!",
+    description: "Tessera blends nostalgic 8-bit vibes with 7 epic block puzzle game modes.",
+    images: ["/tessera-logo.png"],
+  },
 };
 
 const GameModeCard = ({ title, description, className = "" }: { title: string, description: string, className?: string }) => (

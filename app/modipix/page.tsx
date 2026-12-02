@@ -4,6 +4,23 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
     title: 'Modipix: 3D LUT Photo Editor',
     description: 'Download Modipix for iOS and Android. Professional-grade 3D LUT Color Grading and Photo Editing.',
+    keywords: ['Modipix', '3D LUT', 'Photo Editor', 'Film Lab', "Duc's Innovation Lab"],
+    alternates: {
+        canonical: '/modipix',
+    },
+    openGraph: {
+        type: 'website',
+        url: 'https://dducnv.dev/modipix',
+        title: 'Modipix: 3D LUT Photo Editor',
+        description: 'Professional-grade 3D LUT Color Grading and Photo Editing for iOS and Android.',
+        images: [{ url: '/modipix.png', width: 512, height: 512, alt: 'Modipix App Icon' }],
+    },
+    twitter: {
+        card: 'summary',
+        title: 'Modipix: 3D LUT Photo Editor',
+        description: 'Professional-grade 3D LUT Color Grading and Photo Editing.',
+        images: ['/modipix.png'],
+    },
 };
 
 export default function ModipixPage() {

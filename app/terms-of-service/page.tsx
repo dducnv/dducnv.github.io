@@ -7,6 +7,16 @@ export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
     'General Terms of Service for applications, games, and tools developed by Nguyễn Văn Đức (Duc’s Innovation Lab).',
+  alternates: {
+    canonical: '/terms-of-service',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://dducnv.dev/terms-of-service',
+    title: 'Terms of Service | Nguyễn Văn Đức',
+    description:
+      'General Terms of Service for applications, games, and tools developed by Nguyễn Văn Đức (Duc’s Innovation Lab).',
+  },
 };
 
 const coveredApps = [

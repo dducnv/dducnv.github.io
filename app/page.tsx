@@ -1,11 +1,47 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import { Navbar, Footer } from '@/components';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Nguyễn Văn Đức',
+      url: 'https://dducnv.dev',
+      email: 'mailto:contact.ducnv@gmail.com',
+      jobTitle: 'Mobile & Indie Game Developer',
+      sameAs: [
+        'https://github.com/dducnv',
+        'https://linkedin.com/in/ducnv0712',
+        'https://apps.apple.com/us/developer/duc-nguyen/id1870248816',
+        'https://play.google.com/store/apps/dev?id=5117725144849190078',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      name: "Nguyễn Văn Đức — Duc's Innovation Lab",
+      url: 'https://dducnv.dev',
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       <Navbar />
 
       <main className="flex-grow w-full px-6 md:px-12">
@@ -197,7 +233,8 @@ export default function Home() {
                     <span key={tag} className="text-xs font-medium text-zinc-500 bg-zinc-100 px-3 py-1 rounded-full">{tag}</span>
                   ))}
                 </div>
-                <div className="flex flex-col sm:flex-row gap-6">
+                <div className="flex flex-wrap gap-6">
+                  <Link href="/unblox-3d" className="flex items-center gap-2 text-sm font-medium tracking-tight text-zinc-900 hover:text-zinc-500 transition-colors">Game Page <ArrowUpRight size={16} className="text-zinc-400" /></Link>
                   <a href="https://play.google.com/store/apps/details?id=com.unblox3d.game" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm font-medium tracking-tight text-zinc-900 hover:text-zinc-500 transition-colors">Play Store <ArrowUpRight size={16} className="text-zinc-400" /></a>
                   <a href="https://apps.apple.com/app/tap-block-away-3d-unblox/id6827626889" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm font-medium tracking-tight text-zinc-900 hover:text-zinc-500 transition-colors">App Store <ArrowUpRight size={16} className="text-zinc-400" /></a>
                 </div>
