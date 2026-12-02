@@ -17,13 +17,6 @@ function getHanoiMood(date = new Date()): HanoiTimeMood {
   return hour >= 18 || hour < 6 ? 'night' : 'day';
 }
 
-// Gentle prevailing left-to-right sky breezes (behind city-foreground)
-const SKY_BREEZES = [
-  { id: 's1', top: '16%', left: '8%', w: 56, dur: 9.0, delay: 0 },
-  { id: 's2', top: '21%', left: '54%', w: 72, dur: 10.5, delay: 2.2 },
-  { id: 's3', top: '11%', left: '36%', w: 48, dur: 8.5, delay: 4.5 },
-] as const;
-
 // Small swallows gliding behind Lotte spire & above Nhat Tan Bridge
 const BIRDS = [
   { id: 'b1', top: '14%', dxOffset: 0, scale: 1, delay: 0 },
@@ -32,12 +25,23 @@ const BIRDS = [
   { id: 'b4', top: '18.2%', dxOffset: -58, scale: 0.72, delay: 1.1 },
 ] as const;
 
-// Aligned to the diagonal Red River band
-const RIVER_STREAMS = [
-  { id: 'r1', top: '53%', left: '9%', w: 54, dur: 4.8, delay: 0 },
-  { id: 'r2', top: '48%', left: '34%', w: 66, dur: 5.4, delay: 1.2 },
-  { id: 'r3', top: '43%', left: '58%', w: 56, dur: 5.0, delay: 2.4 },
-  { id: 'r4', top: '39%', left: '78%', w: 44, dur: 4.6, delay: 0.7 },
+// Twinkling stars in the night sky (rendered behind clouds & city skyline)
+const NIGHT_STARS = [
+  { id: 'ns1', left: '8.2%', top: '4.0%', size: 3.5, dur: 2.8, delay: 0 },
+  { id: 'ns2', left: '17.4%', top: '2.5%', size: 3.0, dur: 3.6, delay: 0.7 },
+  { id: 'ns3', left: '29.1%', top: '3.0%', size: 3.5, dur: 3.1, delay: 1.4 },
+  { id: 'ns4', left: '45.9%', top: '4.8%', size: 3.0, dur: 2.6, delay: 0.4 },
+  { id: 'ns5', left: '51.9%', top: '2.8%', size: 3.5, dur: 3.9, delay: 1.8 },
+  { id: 'ns6', left: '71.5%', top: '3.4%', size: 4.0, dur: 3.2, delay: 0.9 },
+  { id: 'ns7', left: '78.8%', top: '2.6%', size: 3.0, dur: 2.9, delay: 2.1 },
+  { id: 'ns8', left: '92.1%', top: '3.0%', size: 3.5, dur: 3.4, delay: 0.3 },
+  { id: 'ns9', left: '96.6%', top: '9.9%', size: 3.0, dur: 3.7, delay: 1.5 },
+  { id: 'ns10', left: '55.5%', top: '11.8%', size: 3.0, dur: 2.7, delay: 1.1 },
+  { id: 'ns11', left: '67.1%', top: '13.4%', size: 3.5, dur: 3.5, delay: 2.3 },
+  { id: 'ns12', left: '89.2%', top: '13.7%', size: 3.0, dur: 3.0, delay: 0.6 },
+  { id: 'ns13', left: '12.5%', top: '7.5%', size: 2.5, dur: 3.3, delay: 1.2 },
+  { id: 'ns14', left: '63.0%', top: '6.8%', size: 2.5, dur: 2.8, delay: 0.5 },
+  { id: 'ns15', left: '84.5%', top: '8.5%', size: 2.5, dur: 3.8, delay: 1.9 },
 ] as const;
 
 // Falling blossom petals drifting with the same gentle left-to-right breeze
@@ -89,6 +93,37 @@ export function HanoiArtwork() {
         sizes="(max-width: 1024px) 100vw, 400px"
         className="object-cover object-center"
       />
+
+      {/* Layer 1B: Twinkling Night Stars (behind clouds & towers) */}
+      {isNight && !prefersReducedMotion && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {NIGHT_STARS.map((star) => (
+            <motion.span
+              key={star.id}
+              style={{
+                left: star.left,
+                top: star.top,
+                width: star.size,
+                height: star.size,
+                backgroundColor: '#F6ECC6',
+                boxShadow: '0 0 6px 1px rgba(246,236,198,0.75)',
+                transform: 'translate(-50%, -50%)',
+              }}
+              animate={{
+                opacity: [0.2, 1, 0.25, 0.9, 0.2],
+                scale: [0.85, 1.3, 0.9, 1.15, 0.85],
+              }}
+              transition={{
+                duration: star.dur,
+                delay: star.delay,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="absolute rounded-full transform-gpu will-change-transform"
+            />
+          ))}
+        </div>
+      )}
 
       {/* Layer 2A: Unidirectional Seamless Cloud Drift (BEHIND City Skyline) */}
       <div
@@ -162,61 +197,50 @@ export function HanoiArtwork() {
         )}
       </div>
 
-      {/* Layer 2B: Sky Breezes & Migrating Swallows (behind city towers) */}
-      {!prefersReducedMotion && (
+      {/* Layer 2B: Migrating Swallows (behind city towers) */}
+      {!prefersReducedMotion && !isNight && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          {SKY_BREEZES.map((b) => (
-            <motion.span
-              key={b.id}
-              style={{ top: b.top, left: b.left, width: b.w }}
-              animate={{ x: [-20, 48], opacity: isNight ? [0, 0.3, 0] : [0, 0.5, 0] }}
-              transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, ease: 'linear' }}
-              className="absolute h-[1.5px] rounded-full bg-[#F6F1E4]/85 transform-gpu will-change-transform"
-            />
-          ))}
-
-          {!isNight &&
-            BIRDS.map((bird) => (
-              <motion.svg
-                key={bird.id}
-                viewBox="0 0 18 10"
-                style={{
-                  top: bird.top,
-                  left: 0,
-                  width: 16 * bird.scale,
-                  height: 9 * bird.scale,
-                }}
-                initial={{ x: -40 + bird.dxOffset, y: 0, opacity: 0 }}
+          {BIRDS.map((bird) => (
+            <motion.svg
+              key={bird.id}
+              viewBox="0 0 18 10"
+              style={{
+                top: bird.top,
+                left: 0,
+                width: 16 * bird.scale,
+                height: 9 * bird.scale,
+              }}
+              initial={{ x: -40 + bird.dxOffset, y: 0, opacity: 0 }}
+              animate={{
+                x: [bird.dxOffset - 40, 470 + bird.dxOffset],
+                y: [0, -10, 4, -8, 0],
+                opacity: [0, 0.72, 0.72, 0],
+              }}
+              transition={{
+                duration: 32,
+                delay: bird.delay,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+              className="absolute transform-gpu will-change-transform"
+            >
+              <motion.path
+                d="M1 7 Q5 2 9 6 Q13 2 17 7"
+                fill="none"
+                stroke="#3E5863"
+                strokeWidth="1.5"
+                strokeLinecap="round"
                 animate={{
-                  x: [bird.dxOffset - 40, 470 + bird.dxOffset],
-                  y: [0, -10, 4, -8, 0],
-                  opacity: [0, 0.72, 0.72, 0],
+                  d: [
+                    'M1 7 Q5 2 9 6 Q13 2 17 7',
+                    'M1 4 Q5 7 9 6 Q13 7 17 4',
+                    'M1 7 Q5 2 9 6 Q13 2 17 7',
+                  ],
                 }}
-                transition={{
-                  duration: 32,
-                  delay: bird.delay,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-                className="absolute transform-gpu will-change-transform"
-              >
-                <motion.path
-                  d="M1 7 Q5 2 9 6 Q13 2 17 7"
-                  fill="none"
-                  stroke="#3E5863"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  animate={{
-                    d: [
-                      'M1 7 Q5 2 9 6 Q13 2 17 7',
-                      'M1 4 Q5 7 9 6 Q13 7 17 4',
-                      'M1 7 Q5 2 9 6 Q13 2 17 7',
-                    ],
-                  }}
-                  transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
-                />
-              </motion.svg>
-            ))}
+                transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
+              />
+            </motion.svg>
+          ))}
         </div>
       )}
 
@@ -233,23 +257,9 @@ export function HanoiArtwork() {
         />
       </div>
 
-      {/* Layer 4: River Flow & Falling Petals */}
+      {/* Layer 4: Falling Petals */}
       {!prefersReducedMotion && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          {RIVER_STREAMS.map((r) => (
-            <motion.span
-              key={r.id}
-              style={{ top: r.top, left: r.left, width: r.w, rotate: '-18deg' }}
-              animate={{
-                x: [-14, 30],
-                y: [4.5, -9.7],
-                opacity: isNight ? [0, 0.48, 0] : [0, 0.72, 0],
-              }}
-              transition={{ duration: r.dur, delay: r.delay, repeat: Infinity, ease: 'linear' }}
-              className="absolute h-[2px] rounded-full bg-[#F6F1E4]/80 transform-gpu will-change-transform"
-            />
-          ))}
-
           {PETALS.map((p) => (
             <motion.span
               key={p.id}
