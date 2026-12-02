@@ -25,23 +25,18 @@ const BIRDS = [
   { id: 'b4', top: '18.2%', dxOffset: -58, scale: 0.72, delay: 1.1 },
 ] as const;
 
-// Twinkling stars in the night sky (rendered behind clouds & city skyline)
+// Realistic atmospheric scintillation stars (steady glow with crisp irregular flicker bursts)
 const NIGHT_STARS = [
-  { id: 'ns1', left: '8.2%', top: '4.0%', size: 3.5, dur: 2.8, delay: 0 },
-  { id: 'ns2', left: '17.4%', top: '2.5%', size: 3.0, dur: 3.6, delay: 0.7 },
-  { id: 'ns3', left: '29.1%', top: '3.0%', size: 3.5, dur: 3.1, delay: 1.4 },
-  { id: 'ns4', left: '45.9%', top: '4.8%', size: 3.0, dur: 2.6, delay: 0.4 },
-  { id: 'ns5', left: '51.9%', top: '2.8%', size: 3.5, dur: 3.9, delay: 1.8 },
-  { id: 'ns6', left: '71.5%', top: '3.4%', size: 4.0, dur: 3.2, delay: 0.9 },
-  { id: 'ns7', left: '78.8%', top: '2.6%', size: 3.0, dur: 2.9, delay: 2.1 },
-  { id: 'ns8', left: '92.1%', top: '3.0%', size: 3.5, dur: 3.4, delay: 0.3 },
-  { id: 'ns9', left: '96.6%', top: '9.9%', size: 3.0, dur: 3.7, delay: 1.5 },
-  { id: 'ns10', left: '55.5%', top: '11.8%', size: 3.0, dur: 2.7, delay: 1.1 },
-  { id: 'ns11', left: '67.1%', top: '13.4%', size: 3.5, dur: 3.5, delay: 2.3 },
-  { id: 'ns12', left: '89.2%', top: '13.7%', size: 3.0, dur: 3.0, delay: 0.6 },
-  { id: 'ns13', left: '12.5%', top: '7.5%', size: 2.5, dur: 3.3, delay: 1.2 },
-  { id: 'ns14', left: '63.0%', top: '6.8%', size: 2.5, dur: 2.8, delay: 0.5 },
-  { id: 'ns15', left: '84.5%', top: '8.5%', size: 2.5, dur: 3.8, delay: 1.9 },
+  { id: 'ns1', left: '9%', top: '5%', size: 2.5, dur: 2.6, delay: 0.1 },
+  { id: 'ns2', left: '19%', top: '3%', size: 2, dur: 3.4, delay: 1.2 },
+  { id: 'ns3', left: '30%', top: '4%', size: 2.5, dur: 2.9, delay: 2.1 },
+  { id: 'ns4', left: '46%', top: '5.5%', size: 2, dur: 3.7, delay: 0.6 },
+  { id: 'ns5', left: '53%', top: '3.2%', size: 2.5, dur: 2.4, delay: 1.5 },
+  { id: 'ns6', left: '72%', top: '4%', size: 3, dur: 3.2, delay: 0.3 },
+  { id: 'ns7', left: '80%', top: '3%', size: 2, dur: 3.9, delay: 1.9 },
+  { id: 'ns8', left: '91%', top: '4%', size: 2.5, dur: 2.8, delay: 0.9 },
+  { id: 'ns9', left: '65%', top: '12%', size: 2, dur: 3.5, delay: 2.5 },
+  { id: 'ns10', left: '86%', top: '10%', size: 2.5, dur: 3.0, delay: 1.4 },
 ] as const;
 
 // Falling blossom petals drifting with the same gentle left-to-right breeze
@@ -83,7 +78,7 @@ export function HanoiArtwork() {
       transition={{ duration: 0.55, ease: 'easeOut' }}
       className="group relative w-full aspect-[832/1136] rounded-xl overflow-hidden  bg-[#1e1d1c] select-none"
     >
-      {/* Layer 1: Sky Backdrop (Day sky or Indigo Starry Night sky with Crescent Moon) */}
+      {/* Layer 1: Sky Backdrop (Day sky or Indigo Night sky with Crescent Moon) */}
       <Image
         src={bgSrc}
         alt="Editorial gouache illustration of Hanoi — skyline, Nhat Tan bridge, Hoan Kiem lake, Turtle Tower, The Huc bridge, and Old Quarter"
@@ -94,7 +89,7 @@ export function HanoiArtwork() {
         className="object-cover object-center"
       />
 
-      {/* Layer 1B: Twinkling Night Stars (behind clouds & towers) */}
+      {/* Layer 1B: Gentle Slow-Twinkling Stars (behind clouds & towers) */}
       {isNight && !prefersReducedMotion && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {NIGHT_STARS.map((star) => (
@@ -106,16 +101,15 @@ export function HanoiArtwork() {
                 width: star.size,
                 height: star.size,
                 backgroundColor: '#F6ECC6',
-                boxShadow: '0 0 6px 1px rgba(246,236,198,0.75)',
-                transform: 'translate(-50%, -50%)',
+                boxShadow: '0 0 4px rgba(246,236,198,0.45)',
               }}
               animate={{
-                opacity: [0.2, 1, 0.25, 0.9, 0.2],
-                scale: [0.85, 1.3, 0.9, 1.15, 0.85],
+                opacity: [0.65, 0.25, 1, 0.42, 0.92, 0.65],
               }}
               transition={{
                 duration: star.dur,
                 delay: star.delay,
+                times: [0, 0.12, 0.22, 0.34, 0.46, 1],
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
