@@ -3,14 +3,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Box,
+  FastForward,
   Heart,
-  Link2,
+  Play,
   RefreshCw,
   Rotate3d,
   Trophy,
   Zap,
 } from 'lucide-react';
-import { FaApple, FaGooglePlay } from 'react-icons/fa';
 
 type EscapeDir = 'up' | 'down' | 'left' | 'right' | 'front' | 'back';
 type FaceName = 'front' | 'back' | 'right' | 'left' | 'top' | 'bottom';
@@ -22,29 +22,26 @@ interface CubeBlock {
   y: number; // -0.5, 0.5
   z: number; // -0.5, 0.5
   dir: EscapeDir;
-  variant: 'white' | 'purple' | 'tied';
+  variant: 'regular' | 'tied';
   tiedTo?: string;
 }
 
 const INITIAL_CUBES: CubeBlock[] = [
   // Top layer (y = -0.5)
-  { id: 'p1', x: -0.5, y: -0.5, z: 0.5, dir: 'front', variant: 'purple' },
+  { id: 'r1', x: -0.5, y: -0.5, z: 0.5, dir: 'front', variant: 'regular' },
   { id: 't1', x: 0.5, y: -0.5, z: 0.5, dir: 'up', variant: 'tied', tiedTo: 't2' },
-  { id: 'w1', x: -0.5, y: -0.5, z: -0.5, dir: 'front', variant: 'white' },
-  { id: 'w2', x: 0.5, y: -0.5, z: -0.5, dir: 'right', variant: 'white' },
+  { id: 'r2', x: -0.5, y: -0.5, z: -0.5, dir: 'front', variant: 'regular' },
+  { id: 'r3', x: 0.5, y: -0.5, z: -0.5, dir: 'right', variant: 'regular' },
 
   // Bottom layer (y = 0.5)
-  { id: 'w3', x: -0.5, y: 0.5, z: 0.5, dir: 'up', variant: 'white' },
-  { id: 'p2', x: 0.5, y: 0.5, z: 0.5, dir: 'down', variant: 'purple' },
-  { id: 'w4', x: -0.5, y: 0.5, z: -0.5, dir: 'left', variant: 'white' },
+  { id: 'r4', x: -0.5, y: 0.5, z: 0.5, dir: 'up', variant: 'regular' },
+  { id: 'r5', x: 0.5, y: 0.5, z: 0.5, dir: 'down', variant: 'regular' },
+  { id: 'r6', x: -0.5, y: 0.5, z: -0.5, dir: 'left', variant: 'regular' },
   { id: 't2', x: 0.5, y: 0.5, z: -0.5, dir: 'up', variant: 'tied', tiedTo: 't1' },
 ];
 
 const CUBE_SIZE = 60;
-const GRID_STEP = 61;
-
-const APP_STORE_URL = 'https://apps.apple.com/app/tap-block-away-3d-unblox/id6827626889';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.unblox3d.game';
+const GRID_STEP = 62;
 
 const DIR_VECTORS: Record<EscapeDir, [number, number, number]> = {
   up: [0, -1, 0],
@@ -82,16 +79,9 @@ function getFaceGlyph(dir: EscapeDir, face: FaceName): FaceGlyph {
   }
 }
 
+// Mirrors GameColors.blockRegular (#8B5CF6) and GameColors.blockTied (#F8FAFC)
 const FACE_SHADES: Record<CubeBlock['variant'], Record<FaceName, string>> = {
-  white: {
-    top: '#FFFFFF',
-    front: '#F8FAFC',
-    left: '#F1F5F9',
-    right: '#E2E8F0',
-    back: '#E2E8F0',
-    bottom: '#CBD5E1',
-  },
-  purple: {
+  regular: {
     top: '#A78BFA',
     front: '#8B5CF6',
     left: '#7C3AED',
@@ -100,12 +90,31 @@ const FACE_SHADES: Record<CubeBlock['variant'], Record<FaceName, string>> = {
     bottom: '#5B21B6',
   },
   tied: {
-    top: '#FCD34D',
-    front: '#FBBF24',
-    left: '#F59E0B',
-    right: '#F59E0B',
-    back: '#D97706',
-    bottom: '#D97706',
+    top: '#FFFFFF',
+    front: '#F8FAFC',
+    left: '#F1F5F9',
+    right: '#E2E8F0',
+    back: '#E2E8F0',
+    bottom: '#CBD5E1',
+  },
+};
+
+const FACE_SHADES_HOVER: Record<CubeBlock['variant'], Record<FaceName, string>> = {
+  regular: {
+    top: '#C4B5FD',
+    front: '#9D75FA',
+    left: '#8B5CF6',
+    right: '#7C3AED',
+    back: '#8B5CF6',
+    bottom: '#6D28D9',
+  },
+  tied: {
+    top: '#FFFFFF',
+    front: '#FFFFFF',
+    left: '#F8FAFC',
+    right: '#F1F5F9',
+    back: '#F1F5F9',
+    bottom: '#E2E8F0',
   },
 };
 
@@ -138,7 +147,7 @@ function hasClearRay(cube: CubeBlock, blockers: CubeBlock[]): boolean {
 
 function SharpFaceGlyph({ glyph }: { glyph: FaceGlyph }) {
   if (glyph === 'square') {
-    return <span className="w-4 h-4 bg-[#18181B] pointer-events-none" />;
+    return <span className="w-[14px] h-[14px] bg-[#18181B] pointer-events-none" />;
   }
 
   const rotation =
@@ -153,12 +162,12 @@ function SharpFaceGlyph({ glyph }: { glyph: FaceGlyph }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="w-7 h-7 text-[#18181B] pointer-events-none select-none"
+      className="w-[24px] h-[24px] text-[#18181B] pointer-events-none select-none"
       style={{ transform: `rotate(${rotation})` }}
       fill="currentColor"
       aria-hidden="true"
     >
-      <polygon points="12,3 21,12 15.5,12 15.5,21 8.5,21 8.5,12 3,12" />
+      <polygon points="12,3.5 20.5,12 15.2,12 15.2,20.5 8.8,20.5 8.8,12 3.5,12" />
     </svg>
   );
 }
@@ -167,6 +176,7 @@ export function UnbloxToybox() {
   const [flyingIds, setFlyingIds] = useState<string[]>([]);
   const [removedIds, setRemovedIds] = useState<string[]>([]);
   const [shakingIds, setShakingIds] = useState<string[]>([]);
+  const [hoveredCubeId, setHoveredCubeId] = useState<string | null>(null);
   const [lives, setLives] = useState(3);
   const [combo, setCombo] = useState(0);
   const [highCombo, setHighCombo] = useState(12);
@@ -174,7 +184,7 @@ export function UnbloxToybox() {
 
   const [yaw, setYaw] = useState(-36);
   const [pitch, setPitch] = useState(-24);
-  const [isHovering, setIsHovering] = useState(false);
+  const [isHoveringStage, setIsHoveringStage] = useState(false);
   const [isStepSpinning, setIsStepSpinning] = useState(false);
 
   const dragRef = useRef<{
@@ -200,15 +210,15 @@ export function UnbloxToybox() {
     const tick = (now: number) => {
       const dt = (now - lastTime) / 1000;
       lastTime = now;
-      if (!dragRef.current.active && !isHovering) {
-        setYaw((prev) => prev + dt * 14);
+      if (!dragRef.current.active && !isHoveringStage) {
+        setYaw((prev) => prev + dt * 12);
       }
       rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isHovering]);
+  }, [isHoveringStage]);
 
   const activeCubes = INITIAL_CUBES.filter(
     (c) => !removedIds.includes(c.id) && !flyingIds.includes(c.id)
@@ -216,11 +226,22 @@ export function UnbloxToybox() {
   const remainingCount = activeCubes.length;
   const isCleared = remainingCount === 0;
   const isGameOver = lives === 0 && !isCleared;
+  const isInProgress = removedIds.length > 0 || lives < 3;
+
+  const hoveredCube = hoveredCubeId
+    ? INITIAL_CUBES.find((c) => c.id === hoveredCubeId)
+    : undefined;
+  const highlightedIds = hoveredCube
+    ? hoveredCube.tiedTo
+      ? [hoveredCube.id, hoveredCube.tiedTo]
+      : [hoveredCube.id]
+    : [];
 
   const handleReset = () => {
     setFlyingIds([]);
     setRemovedIds([]);
     setShakingIds([]);
+    setHoveredCubeId(null);
     setLives(3);
     setCombo(0);
     setHintMessage(null);
@@ -253,17 +274,17 @@ export function UnbloxToybox() {
 
       const nextRemaining = remainingCount - group.length;
       setHintMessage(
-        group.length > 1
-          ? 'Tied amber pair launched together!'
-          : nextRemaining === 0
-            ? '3D Puzzle Cleared!'
+        nextRemaining === 0
+          ? 'Puzzle cleared!'
+          : group.length > 1
+            ? 'Tied white pair launched together!'
             : null
       );
 
       setTimeout(() => {
         setRemovedIds((prev) => [...prev, ...ids]);
         setFlyingIds((prev) => prev.filter((id) => !ids.includes(id)));
-      }, 360);
+      }, 340);
       return;
     }
 
@@ -273,12 +294,12 @@ export function UnbloxToybox() {
     setLives((prev) => Math.max(0, prev - 1));
     setHintMessage(
       group.length > 1
-        ? 'Both tied amber cubes must have a clear sky path!'
-        : 'Blocked! Drag to rotate 360° and find clear cubes.'
+        ? 'Both tied cubes need an open path!'
+        : 'Blocked! Drag 360° to find clear cubes.'
     );
     setTimeout(() => {
       setShakingIds((curr) => curr.filter((id) => !ids.includes(id)));
-    }, 340);
+    }, 320);
   };
 
   const onStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -314,225 +335,252 @@ export function UnbloxToybox() {
   const faces: FaceName[] = ['front', 'back', 'right', 'left', 'top', 'bottom'];
 
   return (
-    <div className="w-full max-w-md mx-auto flex flex-col items-center">
-      {/* Combo Streak & Trophy Badges (mirrors home_screen_overlay.dart) */}
-      <div className="flex items-center justify-center gap-2 mb-3 flex-wrap">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-[#FEF9C3] border-[2px] border-[#18181B] shadow-[2px_2px_0px_#18181B] text-xs font-black text-[#18181B]">
-          <Trophy size={15} className="text-[#FF7A00]" strokeWidth={2.5} />
-          <span>{highCombo}</span>
-        </div>
-
-        {combo >= 2 ? (
-          <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[12px] bg-gradient-to-r from-[#F97316] to-[#EF4444] border-[2px] border-[#18181B] shadow-[2px_2px_0px_#18181B] text-xs font-black text-white">
-            <Zap size={14} className="text-[#FDE047] fill-[#FDE047]" />
-            <span>x{combo}</span>
-          </div>
-        ) : (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-white border-[2px] border-[#18181B] shadow-[2px_2px_0px_#18181B] text-xs font-extrabold text-[#18181B]">
-            <Link2 size={14} className="text-[#F59E0B]" strokeWidth={2.5} />
-            <span>TIED BLOCKS</span>
-          </div>
-        )}
-      </div>
-
-      {/* True 3D Interactive Stage */}
+    <div className="w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0 font-[family-name:var(--font-unblox-display)]">
+      {/* In-Game Toybox Preview Viewport (mirrors HomeScreenOverlay + GameColors) */}
       <div
-        className="relative w-full h-[250px] sm:h-[265px] flex items-center justify-center touch-none select-none cursor-grab active:cursor-grabbing"
-        style={{ perspective: '950px' }}
-        onPointerEnter={() => setIsHovering(true)}
-        onPointerLeave={() => {
-          setIsHovering(false);
-          onStagePointerUp();
+        className="relative rounded-[28px] border-[2.5px] border-[#18181B] shadow-[6px_6px_0px_#18181B] overflow-hidden flex flex-col justify-between p-4 sm:p-5 select-none"
+        style={{
+          background:
+            'linear-gradient(180deg, #BAE6FD 0%, #CCFBF1 52%, #A7F3D0 100%)',
         }}
-        onPointerDown={onStagePointerDown}
-        onPointerMove={onStagePointerMove}
-        onPointerUp={onStagePointerUp}
       >
-        <div className="absolute bottom-5 w-44 h-9 rounded-full bg-[#0F172A]/18 blur-md pointer-events-none" />
+        {/* Top Game HUD Strip: High Combo + Active Combo Streak */}
+        <div className="relative z-10 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[11px] bg-[#FEF9C3] border-[1.8px] border-[#18181B] shadow-[2px_2px_0px_#18181B] text-xs font-black text-[#18181B]">
+              <Trophy size={14} className="text-[#FF7A00]" strokeWidth={2.5} />
+              <span className="tabular-nums">{highCombo}</span>
+            </div>
 
-        <div
-          className="relative"
-          style={{
-            width: 0,
-            height: 0,
-            transformStyle: 'preserve-3d',
-            transform: `rotateX(${pitch}deg) rotateY(${yaw}deg)`,
-            transition: isStepSpinning ? 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-          }}
-        >
-          {INITIAL_CUBES.filter((c) => !removedIds.includes(c.id)).map((cube) => {
-            const isFlying = flyingIds.includes(cube.id);
-            const isShaking = shakingIds.includes(cube.id);
-            const [vx, vy, vz] = DIR_VECTORS[cube.dir];
-
-            const tx = cube.x * GRID_STEP + (isFlying ? vx * 240 : isShaking ? vx * 7 : 0);
-            const ty = cube.y * GRID_STEP + (isFlying ? vy * 240 : isShaking ? vy * 7 : 0);
-            const tz = cube.z * GRID_STEP + (isFlying ? vz * 240 : isShaking ? vz * 7 : 0);
-            const scale = isFlying ? 0.25 : 1;
-
-            return (
-              <div
-                key={cube.id}
-                onClick={() => handleCubeTap(cube)}
-                role="button"
-                tabIndex={0}
-                aria-label={`3D ${cube.variant} cube pointing ${cube.dir}`}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleCubeTap(cube);
-                  }
-                }}
-                className="cursor-pointer"
-                style={{
-                  position: 'absolute',
-                  left: -half,
-                  top: -half,
-                  width: CUBE_SIZE,
-                  height: CUBE_SIZE,
-                  transformStyle: 'preserve-3d',
-                  transform: `translate3d(${tx}px, ${ty}px, ${tz}px) scale3d(${scale}, ${scale}, ${scale})`,
-                  transition: isFlying
-                    ? 'transform 360ms cubic-bezier(0.2, 0.9, 0.3, 1)'
-                    : 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
-              >
-                {faces.map((face) => {
-                  const glyph = getFaceGlyph(cube.dir, face);
-                  const bg = isShaking ? '#FCA5A5' : FACE_SHADES[cube.variant][face];
-
-                  return (
-                    <div
-                      key={face}
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        backgroundColor: bg,
-                        border: '2.5px solid #18181B',
-                        borderRadius: '0px',
-                        backfaceVisibility: 'hidden',
-                        transform: getFaceTransform(face, half),
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <SharpFaceGlyph glyph={glyph} />
-                      {cube.variant === 'tied' && glyph !== 'square' && (
-                        <span className="absolute inset-x-0 bottom-0 h-1.5 bg-[#18181B]/25 pointer-events-none" />
-                      )}
-                    </div>
-                  );
-                })}
+            {combo >= 2 && (
+              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[11px] bg-gradient-to-r from-[#F97316] to-[#EF4444] border-[1.8px] border-[#18181B] shadow-[2px_2px_0px_#18181B] text-xs font-black text-white">
+                <Zap size={13} className="text-[#FDE047] fill-[#FDE047]" />
+                <span className="tabular-nums">x{combo}</span>
               </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Feedback Banner + 360° Rotate Pill */}
-      <div className="flex flex-col items-center gap-2 mb-3">
-        <div className="min-h-[26px] flex items-center justify-center">
-          {isCleared ? (
-            <span className="px-3 py-1 rounded-full bg-[#10B981] text-white text-xs font-black border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B]">
-              CLEARED! READY FOR THE FULL GAME
-            </span>
-          ) : isGameOver ? (
-            <span className="px-3 py-1 rounded-full bg-[#FF5252] text-white text-xs font-black border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B]">
-              OUT OF HEARTS — TAP RESET
-            </span>
-          ) : hintMessage ? (
-            <span className="px-3 py-1 rounded-full bg-white text-[#18181B] text-xs font-bold border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B]">
-              {hintMessage}
-            </span>
-          ) : (
-            <span className="text-xs font-bold text-[#18181B]/75">
-              Drag to orbit 360° • Tap cubes to unblox
-            </span>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={handleSpinStep}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border-[2px] border-[#18181B] shadow-[2px_2px_0px_#18181B] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#18181B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-xs font-black text-[#18181B] cursor-pointer"
-        >
-          <Rotate3d size={15} className="text-[#8B5CF6]" strokeWidth={2.6} />
-          <span>360°</span>
-        </button>
-      </div>
-
-      {/* Bottom Level & Download Card (mirrors home_screen_overlay.dart bottom card) */}
-      <div className="w-full bg-white rounded-[22px] border-[2.5px] border-[#18181B] shadow-[4px_4px_0px_#18181B] p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[10px] bg-[#FF7A00] border-[1.8px] border-[#18181B] text-white text-xs font-black tracking-wide">
-            <span>LV. 1</span>
+            )}
           </div>
 
-          <div className="flex items-center gap-1" aria-label={`${lives} lives remaining`}>
-            {[0, 1, 2].map((idx) => {
-              const active = idx < lives;
+          <span className="px-2.5 py-1 rounded-full bg-white/80 border-[1.5px] border-[#18181B]/20 text-[11px] font-bold text-[#18181B]/75 font-[family-name:var(--font-unblox-body)]">
+            {hintMessage ?? 'Interactive preview'}
+          </span>
+        </div>
+
+        {/* True 3D Interactive Stage */}
+        <div
+          className="relative w-full h-[240px] sm:h-[260px] flex items-center justify-center touch-none cursor-grab active:cursor-grabbing my-1"
+          style={{ perspective: '950px' }}
+          onPointerEnter={() => setIsHoveringStage(true)}
+          onPointerLeave={() => {
+            setIsHoveringStage(false);
+            setHoveredCubeId(null);
+            onStagePointerUp();
+          }}
+          onPointerDown={onStagePointerDown}
+          onPointerMove={onStagePointerMove}
+          onPointerUp={onStagePointerUp}
+        >
+          <div
+            aria-hidden="true"
+            className="absolute bottom-4 w-36 h-7 rounded-full bg-[#0F172A]/18 blur-md pointer-events-none transition-opacity duration-300"
+            style={{ opacity: isCleared ? 0 : 1 }}
+          />
+
+          <div
+            className="relative"
+            style={{
+              width: 0,
+              height: 0,
+              transformStyle: 'preserve-3d',
+              transform: `rotateX(${pitch}deg) rotateY(${yaw}deg)`,
+              transition: isStepSpinning
+                ? 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)'
+                : 'none',
+            }}
+          >
+            {INITIAL_CUBES.filter((c) => !removedIds.includes(c.id)).map((cube) => {
+              const isFlying = flyingIds.includes(cube.id);
+              const isShaking = shakingIds.includes(cube.id);
+              const isHighlighted = highlightedIds.includes(cube.id);
+              const [vx, vy, vz] = DIR_VECTORS[cube.dir];
+
+              const tx =
+                cube.x * GRID_STEP + (isFlying ? vx * 240 : isShaking ? vx * 8 : 0);
+              const ty =
+                cube.y * GRID_STEP + (isFlying ? vy * 240 : isShaking ? vy * 8 : 0);
+              const tz =
+                cube.z * GRID_STEP + (isFlying ? vz * 240 : isShaking ? vz * 8 : 0);
+              const scale = isFlying ? 0.25 : 1;
+
               return (
-                <Heart
-                  key={idx}
-                  size={19}
-                  className={
-                    active ? 'text-[#FF5252] fill-[#FF5252]' : 'text-[#18181B]/25'
+                <div
+                  key={cube.id}
+                  onClick={() => handleCubeTap(cube)}
+                  onPointerEnter={() => setHoveredCubeId(cube.id)}
+                  onPointerLeave={() =>
+                    setHoveredCubeId((prev) => (prev === cube.id ? null : prev))
                   }
-                  strokeWidth={2.5}
-                />
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`3D ${cube.variant === 'tied' ? 'tied pearl-white' : 'purple'} cube pointing ${cube.dir}`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleCubeTap(cube);
+                    }
+                  }}
+                  className="cursor-pointer focus:outline-none"
+                  style={{
+                    position: 'absolute',
+                    left: -half,
+                    top: -half,
+                    width: CUBE_SIZE,
+                    height: CUBE_SIZE,
+                    transformStyle: 'preserve-3d',
+                    transform: `translate3d(${tx}px, ${ty}px, ${tz}px) scale3d(${scale}, ${scale}, ${scale})`,
+                    transition: isFlying
+                      ? 'transform 340ms cubic-bezier(0.2, 0.9, 0.3, 1)'
+                      : 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                >
+                  {faces.map((face) => {
+                    const glyph = getFaceGlyph(cube.dir, face);
+                    const palette = isHighlighted ? FACE_SHADES_HOVER : FACE_SHADES;
+                    const bg = isShaking ? '#FCA5A5' : palette[cube.variant][face];
+                    const bandColor = isHighlighted ? '#FBBF24' : '#F59E0B';
+
+                    return (
+                      <div
+                        key={face}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          backgroundColor: bg,
+                          border: '2px solid #18181B',
+                          boxSizing: 'border-box',
+                          boxShadow:
+                            cube.variant === 'tied' && !isShaking
+                              ? `inset 0 0 0 4.5px ${bandColor}`
+                              : undefined,
+                          backfaceVisibility: 'hidden',
+                          transform: getFaceTransform(face, half),
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          transition: 'background-color 140ms ease',
+                        }}
+                      >
+                        <SharpFaceGlyph glyph={glyph} />
+                      </div>
+                    );
+                  })}
+                </div>
               );
             })}
           </div>
-
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#F1F5F9] border-[1.4px] border-[#18181B]/60 text-xs font-black text-[#18181B]">
-            <Box size={14} className="text-[#8B5CF6]" strokeWidth={2.5} />
-            <span>{remainingCount}</span>
-          </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch gap-2.5">
-          {(removedIds.length > 0 || lives < 3) && (
+        {/* 360° Rotate Pill (mirrors home_screen_overlay.dart lines 384-423) */}
+        <div className="relative z-10 flex justify-center mb-3">
+          <button
+            type="button"
+            onClick={handleSpinStep}
+            title="Rotate puzzle 90°"
+            aria-label="Rotate puzzle 90 degrees"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border-[1.8px] border-[#18181B] shadow-[2px_2px_0px_#18181B] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#18181B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-xs font-black text-[#18181B] cursor-pointer"
+          >
+            <Rotate3d size={15} className="text-[#8B5CF6]" strokeWidth={2.5} />
+            <span>360°</span>
+          </button>
+        </div>
+
+        {/* Bottom Level & Action Card (mirrors home_screen_overlay.dart lines 430-674) */}
+        <div className="relative z-10 w-full bg-white rounded-[20px] border-[2.5px] border-[#18181B] shadow-[4px_4px_0px_#18181B] p-3.5 sm:p-4">
+          {/* Level Info Header Row */}
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="inline-flex items-center px-2.5 py-1 rounded-[10px] bg-[#FF7A00] border-[1.6px] border-[#18181B] text-white text-xs font-black tracking-wide">
+              LV. 1
+            </div>
+
+            <div className="flex items-center gap-1" aria-label={`${lives} lives remaining`}>
+              {[0, 1, 2].map((idx) => {
+                const active = idx < lives;
+                return (
+                  <Heart
+                    key={idx}
+                    size={18}
+                    className={
+                      active ? 'text-[#FF5252] fill-[#FF5252]' : 'text-[#18181B]/25'
+                    }
+                    strokeWidth={2.4}
+                  />
+                );
+              })}
+            </div>
+
+            <div
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-[8px] border-[1.2px] border-[#18181B]/50 text-xs font-black tabular-nums ${
+                isInProgress
+                  ? 'bg-[#FEF3C7] text-[#8B5CF6]'
+                  : 'bg-[#F1F5F9] text-[#18181B]'
+              }`}
+            >
+              <Box
+                size={13}
+                className={isInProgress ? 'text-[#8B5CF6]' : 'text-[#18181B]'}
+                strokeWidth={2.5}
+              />
+              <span>{remainingCount}</span>
+            </div>
+          </div>
+
+          {/* Tactile Play / Continue / Reset Row */}
+          <div className="flex items-center gap-2">
+            {isInProgress && (
+              <button
+                type="button"
+                onClick={handleReset}
+                title="Restart level"
+                aria-label="Restart level"
+                className="w-[46px] h-[46px] rounded-[14px] bg-white border-[2.2px] border-[#18181B] shadow-[0_3.5px_0_#18181B] hover:translate-y-[1.5px] hover:shadow-[0_2px_0_#18181B] active:translate-y-[3.5px] active:shadow-none transition-all flex items-center justify-center text-[#18181B] cursor-pointer shrink-0"
+              >
+                <RefreshCw size={19} strokeWidth={2.6} />
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={handleReset}
-              title="Reset mini puzzle"
-              aria-label="Reset mini puzzle"
-              className="sm:w-[52px] h-[52px] rounded-[16px] bg-white border-[2.2px] border-[#18181B] shadow-[0_3.5px_0_#18181B] hover:translate-y-[1.5px] hover:shadow-[0_2px_0_#18181B] active:translate-y-[3.5px] active:shadow-none transition-all flex items-center justify-center text-[#18181B] cursor-pointer shrink-0"
+              onClick={isCleared || isGameOver ? handleReset : handleSpinStep}
+              className={`flex-1 h-[46px] rounded-[14px] border-[2.2px] border-[#18181B] shadow-[0_3.5px_0_#18181B] hover:translate-y-[1.5px] hover:shadow-[0_2px_0_#18181B] active:translate-y-[3.5px] active:shadow-none transition-all flex items-center justify-center gap-2 text-sm font-black tracking-wider text-[#18181B] cursor-pointer ${
+                isCleared
+                  ? 'bg-[#FFC72C]'
+                  : isInProgress
+                    ? 'bg-[#4ADE80]'
+                    : 'bg-[#FFC72C]'
+              }`}
             >
-              <RefreshCw size={20} strokeWidth={2.6} />
+              {isCleared ? (
+                <>
+                  <RefreshCw size={17} strokeWidth={2.8} />
+                  <span>PLAY AGAIN</span>
+                </>
+              ) : isGameOver ? (
+                <>
+                  <RefreshCw size={17} strokeWidth={2.8} />
+                  <span>RETRY LV. 1</span>
+                </>
+              ) : isInProgress ? (
+                <>
+                  <FastForward size={18} strokeWidth={2.7} />
+                  <span>ROTATE 90°</span>
+                </>
+              ) : (
+                <>
+                  <Play size={18} className="fill-[#18181B]" />
+                  <span>TAP CUBES TO PLAY</span>
+                </>
+              )}
             </button>
-          )}
-
-          <a
-            href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2.5 px-4 py-2.5 min-h-[52px] rounded-[16px] bg-[#FFC72C] text-[#18181B] border-[2.2px] border-[#18181B] shadow-[0_3.5px_0_#18181B] hover:translate-y-[1.5px] hover:shadow-[0_2px_0_#18181B] active:translate-y-[3.5px] active:shadow-none transition-all no-underline"
-          >
-            <FaApple className="text-2xl shrink-0" />
-            <div className="flex flex-col text-left leading-tight">
-              <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">
-                Download on
-              </span>
-              <span className="text-sm font-black tracking-tight">App Store</span>
-            </div>
-          </a>
-
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2.5 px-4 py-2.5 min-h-[52px] rounded-[16px] bg-[#4ADE80] text-[#18181B] border-[2.2px] border-[#18181B] shadow-[0_3.5px_0_#18181B] hover:translate-y-[1.5px] hover:shadow-[0_2px_0_#18181B] active:translate-y-[3.5px] active:shadow-none transition-all no-underline"
-          >
-            <FaGooglePlay className="text-xl shrink-0" />
-            <div className="flex flex-col text-left leading-tight">
-              <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">
-                Get it on
-              </span>
-              <span className="text-sm font-black tracking-tight">Google Play</span>
-            </div>
-          </a>
+          </div>
         </div>
       </div>
     </div>
