@@ -222,17 +222,21 @@ export default function Unblox3DLandingPage() {
             </div>
 
             {/* Store Buttons */}
-            <div className="w-full flex flex-col sm:flex-row gap-2.5">
+            <div className="w-full grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5">
               <a
                 href={APP_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2.5 h-12 px-4 rounded-xl bg-[#121417] text-white hover:bg-[#242930] transition-colors no-underline font-[family-name:var(--font-unblox-display)]"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] py-2.5 px-4 rounded-xl bg-[#121417] text-white hover:bg-[#242930] transition-colors no-underline font-[family-name:var(--font-unblox-display)]"
               >
-                <FaApple className="text-lg shrink-0" />
+                <FaApple className="text-xl shrink-0" />
                 <div className="flex flex-col text-left leading-tight">
-                  <span className="text-[10px] font-medium text-white/70">Download on the</span>
-                  <span className="text-sm font-bold tracking-tight">App Store</span>
+                  <span className="text-[10px] font-medium text-white/70 whitespace-nowrap">
+                    Download on the
+                  </span>
+                  <span className="text-sm font-bold tracking-tight whitespace-nowrap">
+                    App Store
+                  </span>
                 </div>
               </a>
 
@@ -240,12 +244,16 @@ export default function Unblox3DLandingPage() {
                 href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2.5 h-12 px-4 rounded-xl bg-white text-[#121417] border border-[#121417]/20 hover:border-[#121417]/45 transition-colors no-underline font-[family-name:var(--font-unblox-display)]"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] py-2.5 px-4 rounded-xl bg-white text-[#121417] border border-[#121417]/20 hover:border-[#121417]/45 transition-colors no-underline font-[family-name:var(--font-unblox-display)]"
               >
-                <FaGooglePlay className="text-base shrink-0" />
+                <FaGooglePlay className="text-lg shrink-0" />
                 <div className="flex flex-col text-left leading-tight">
-                  <span className="text-[10px] font-medium text-[#5B6773]">Get it on</span>
-                  <span className="text-sm font-bold tracking-tight">Google Play</span>
+                  <span className="text-[10px] font-medium text-[#5B6773] whitespace-nowrap">
+                    Get it on
+                  </span>
+                  <span className="text-sm font-bold tracking-tight whitespace-nowrap">
+                    Google Play
+                  </span>
                 </div>
               </a>
             </div>
