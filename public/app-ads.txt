@@ -163,3 +163,4 @@ sharethrough.com, 5294, RESELLER, d53b998a7bd4ecd2
 sharethrough.com, 5828, RESELLER, d53b998a7bd4ecd2
 pubmatic.com, 165750, RESELLER, 5d62403b186f2ace
 video.unrulymedia.com, 144138083, RESELLER
+vungle.com, 6b152f1ed5196683404f6a85, DIRECT, c107d686becd2d77
