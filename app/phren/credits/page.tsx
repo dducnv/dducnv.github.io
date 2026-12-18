@@ -100,8 +100,8 @@ export default function PhrenCreditsPage() {
     <main className="min-h-screen bg-[#FFFFFF] text-[#000000] px-6 sm:px-10 py-14 sm:py-20">
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between border-b border-black pb-4 mb-10 text-xs uppercase tracking-[0.16em] text-zinc-600">
-          <Link href="/app/phren" className="hover:text-black transition-colors">
-            ← Phren
+          <Link href="/phren" className="hover:text-black transition-colors">
+            ← Phrēn
           </Link>
           <span>CREDITS & LICENSES</span>
         </div>

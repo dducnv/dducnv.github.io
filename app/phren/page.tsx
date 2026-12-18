@@ -22,7 +22,7 @@ export default function PhrenPage() {
         </div>
 
         <h1 className="font-serif-editorial text-4xl sm:text-5xl tracking-tight leading-tight mb-5">
-          Phren
+          Phrēn
         </h1>
         <p className="text-lg text-zinc-700 leading-relaxed mb-10">
           Breathwork, quiet sitting meditation, and clinical-grade continuous sleep
