@@ -44,13 +44,35 @@ const soundCredits: SoundCredit[] = [
     notes:
       'Modified for Phren: trimmed clean 39s segment, constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-20.9 dBFS mean), encoded to 44.1 kHz stereo AAC (.m4a). Curated via Blankie sound credits.',
   },
+  {
+    channel: 'Velvet',
+    title: 'Soothing Ambient for Sleep',
+    author: 'Matio888',
+    sourceUrl: 'https://freesound.org/s/796299/',
+    authorUrl: 'https://freesound.org/people/Matio888/',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    notes:
+      'Modified for Phren: trimmed clean 38s segment, constant-power (sin/cos) loop crossfade, loudness normalized (-21.2 dBFS mean), encoded to 44.1 kHz stereo AAC (.m4a). Curated via Blankie sound credits.',
+  },
+  {
+    channel: 'Warmth',
+    title: 'Calm Atmospheric Music for Film',
+    author: 'Matio888',
+    sourceUrl: 'https://freesound.org/s/797706/',
+    authorUrl: 'https://freesound.org/people/Matio888/',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    notes:
+      'Modified for Phren: trimmed clean 38s segment, constant-power (sin/cos) loop crossfade, loudness normalized (-21.2 dBFS mean), encoded to 44.1 kHz stereo AAC (.m4a). Curated via Blankie sound credits.',
+  },
 ];
 
 const proceduralAudio = [
   {
-    name: 'White Noise · Pink Noise · Brown Noise',
+    name: 'White Noise · Pink Noise · Brown Noise · Green Noise',
     detail:
-      'Generated procedurally on-device in 44.1 kHz decorrelated stereo PCM via PhrenDspSynth: pseudo-Gaussian white noise with 12 dB/oct RBJ low-pass (<9.8 kHz); Paul Kellet 7-pole refined pink-noise filter (±0.05 dB) with Voss-McCartney fallback; 1/f² Brownian integrator (18 Hz) with 26 Hz RBJ high-pass.',
+      'Generated procedurally on-device in 44.1 kHz decorrelated stereo PCM via PhrenDspSynth: pseudo-Gaussian white noise with 12 dB/oct RBJ low-pass (<9.8 kHz); Paul Kellet 7-pole refined pink-noise filter (±0.05 dB) with Voss-McCartney fallback; 1/f² Brownian integrator (18 Hz) with 26 Hz RBJ high-pass; warm mid-band Green Noise (160 Hz–1.8 kHz RBJ-shaped 1/f pink base).',
   },
   {
     name: 'Breathwork Cues & Tibetan Singing Bowl',

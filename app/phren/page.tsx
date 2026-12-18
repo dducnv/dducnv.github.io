@@ -71,7 +71,7 @@ export default function PhrenPage() {
             </p>
           </div>
           <Link
-            href="/app/phren/credits"
+            href="/phren/credits"
             className="inline-flex items-center px-5 py-2.5 rounded-full bg-black text-white text-sm font-medium hover:bg-zinc-800 transition-colors"
           >
             View Credits →
