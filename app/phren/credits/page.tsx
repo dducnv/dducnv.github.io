@@ -101,7 +101,7 @@ export default function PhrenCreditsPage() {
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between border-b border-black pb-4 mb-10 text-xs uppercase tracking-[0.16em] text-zinc-600">
           <Link href="/phren" className="hover:text-black transition-colors">
-            ← Phrēn
+            ← PHRĒN
           </Link>
           <span>CREDITS & LICENSES</span>
         </div>

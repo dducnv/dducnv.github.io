@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Phren — Breath, Meditation & Sleep',
+  title: 'Phrēn — Breath, Meditation & Sleep',
   description:
     'Offline-first Swiss Editorial breathwork, meditation, and sleep sound companion by Duc\'s Innovation Lab.',
   alternates: {
-    canonical: '/app/phren',
+    canonical: '/phren',
   },
 };
 
@@ -18,7 +18,7 @@ export default function PhrenPage() {
           <Link href="/" className="hover:text-black transition-colors">
             ← dducnv.dev
           </Link>
-          <span>PHREN · 01</span>
+          <span>PHRĒN · 01</span>
         </div>
 
         <h1 className="font-serif-editorial text-4xl sm:text-5xl tracking-tight leading-tight mb-5">
