@@ -66,6 +66,51 @@ const soundCredits: SoundCredit[] = [
     notes:
       'Modified for Phren: trimmed clean 38s segment, constant-power (sin/cos) loop crossfade, loudness normalized (-21.2 dBFS mean), encoded to 44.1 kHz stereo AAC (.m4a). Curated via Blankie sound credits.',
   },
+  {
+    channel: 'Forest Stream (Plus)',
+    title: 'stream2.wav',
+    author: 'gluckose',
+    sourceUrl: 'https://freesound.org/people/gluckose/sounds/333987/',
+    authorUrl: 'https://freesound.org/people/gluckose/',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    notes:
+      'Modified for Phren: trimmed steady 36s segment (from 45s), 4s constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-21.2 dBFS mean, -3.0 dBFS peak), encoded to 44.1 kHz stereo 128 kbps AAC (.m4a). License verified on Freesound 2026-12-20.',
+  },
+  {
+    channel: 'Pine Forest (Plus)',
+    title: 'Wind_pine.wav',
+    author: 'sinewave1kHz',
+    sourceUrl: 'https://freesound.org/people/sinewave1kHz/sounds/202989/',
+    authorUrl: 'https://freesound.org/people/sinewave1kHz/',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    notes:
+      'Modified for Phren: trimmed steady 38s segment (from 40s), 4s constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-21.2 dBFS mean, -4.5 dBFS peak), encoded to 44.1 kHz stereo 128 kbps AAC (.m4a). License verified on Freesound 2026-12-20.',
+  },
+  {
+    channel: 'Woodstove (Plus)',
+    title: 'Woodstove',
+    author: 'NPS & MSU Acoustic Atlas',
+    sourceUrl:
+      'https://www.nps.gov/media/video/view.htm?id=1E69FA23-BC88-460E-8EFD-8D3BA8B06C53',
+    authorUrl: 'https://www.nps.gov/',
+    license: 'Public Domain Mark 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    notes:
+      'Modified for Phren: trimmed 32s segment, 4s constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-23.1 dBFS mean, -3.0 dBFS peak), encoded to 44.1 kHz stereo 128 kbps AAC (.m4a). License verified on nps.gov 2026-12-20.',
+  },
+  {
+    channel: 'Morning Birds (Plus)',
+    title: 'WoodThrushinMorningShawneeForestMay272012.wav',
+    author: 'kvgarlic',
+    sourceUrl: 'https://freesound.org/people/kvgarlic/sounds/156826/',
+    authorUrl: 'https://freesound.org/people/kvgarlic/',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    notes:
+      'Modified for Phren: trimmed steady 38s segment (from 6s), 4s constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-21.2 dBFS mean, -3.0 dBFS peak), encoded to 44.1 kHz stereo 128 kbps AAC (.m4a). License verified on Freesound 2026-12-20.',
+  },
 ];
 
 const proceduralAudio = [
