@@ -111,6 +111,39 @@ const soundCredits: SoundCredit[] = [
     notes:
       'Modified for Phren: trimmed steady 38s segment (from 6s), 4s constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-21.2 dBFS mean, -3.0 dBFS peak), encoded to 44.1 kHz stereo 128 kbps AAC (.m4a). License verified on Freesound 2026-12-20.',
   },
+  {
+    channel: 'Deep Meditation (Plus)',
+    title: 'Soothing Ambient Sound for Meditation',
+    author: 'Matio888',
+    sourceUrl: 'https://freesound.org/people/Matio888/sounds/797916/',
+    authorUrl: 'https://freesound.org/people/Matio888/',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    notes:
+      'Modified for Phren: trimmed steady 38s segment (from 96s), 4s constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-21.2 dBFS mean, -4.6 dBFS peak), encoded to 44.1 kHz stereo 128 kbps AAC (.m4a). License verified on Freesound 2026-12-20.',
+  },
+  {
+    channel: 'Deep Calm (Plus)',
+    title: 'Deep Relaxation Soundscape',
+    author: 'Matio888',
+    sourceUrl: 'https://freesound.org/people/Matio888/sounds/795901/',
+    authorUrl: 'https://freesound.org/people/Matio888/',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    notes:
+      'Modified for Phren: trimmed steady 38s segment (from 30s), 4s constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-21.2 dBFS mean, -5.8 dBFS peak), encoded to 44.1 kHz stereo 128 kbps AAC (.m4a). License verified on Freesound 2026-12-20.',
+  },
+  {
+    channel: 'Stillness (Plus)',
+    title: 'Calm Ambient Soundscape for Projects',
+    author: 'Matio888',
+    sourceUrl: 'https://freesound.org/people/Matio888/sounds/797701/',
+    authorUrl: 'https://freesound.org/people/Matio888/',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    notes:
+      'Modified for Phren: trimmed steady 38s segment (from 67s), 4s constant-power (sin/cos) loop crossfade, loudness normalized and soft-limited (-21.2 dBFS mean, -7.3 dBFS peak), encoded to 44.1 kHz stereo 128 kbps AAC (.m4a). License verified on Freesound 2026-12-20.',
+  },
 ];
 
 const proceduralAudio = [
